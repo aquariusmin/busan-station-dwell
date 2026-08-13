@@ -1,0 +1,24 @@
+# 원자료 — 용량이 크고 공공데이터포털에서 재취득 가능
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.xlsx
+
+# 가공 산출물은 KPI 결과만 추적
+data/processed/*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 대회 제출물 작업본
+*.hwp
+~$*

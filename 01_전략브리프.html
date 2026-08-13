@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>머물지 않는 역</title>
+<style>
+:root{
+  --ground:#F6F7F9;
+  --surface:#FFFFFF;
+  --surface-2:#EDF0F3;
+  --ink:#111820;
+  --ink-2:#3C4A57;
+  --ink-3:#697887;
+  --rule:#D7DDE4;
+  --rule-2:#E7ECF1;
+  --accent:#0A5A70;
+  --accent-soft:#E2EFF3;
+  --warn:#B4530A;
+  --warn-soft:#FBEBDC;
+  --bad:#9E2B2B;
+  --bad-soft:#F8E4E4;
+  --ok:#1F6B4A;
+  --ok-soft:#E0F0E8;
+  --shadow:0 1px 2px rgba(17,24,32,.06),0 4px 14px rgba(17,24,32,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1419;
+    --surface:#161E25;
+    --surface-2:#1D262E;
+    --ink:#E8EDF2;
+    --ink-2:#B4C0CB;
+    --ink-3:#8493A1;
+    --rule:#2C3944;
+    --rule-2:#232E37;
+    --accent:#5FB8D0;
+    --accent-soft:#12303A;
+    --warn:#E5954C;
+    --warn-soft:#33240F;
+    --bad:#E58080;
+    --bad-soft:#331A1A;
+    --ok:#6FC59B;
+    --ok-soft:#12291F;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1419;
+  --surface:#161E25;
+  --surface-2:#1D262E;
+  --ink:#E8EDF2;
+  --ink-2:#B4C0CB;
+  --ink-3:#8493A1;
+  --rule:#2C3944;
+  --rule-2:#232E37;
+  --accent:#5FB8D0;
+  --accent-soft:#12303A;
+  --warn:#E5954C;
+  --warn-soft:#33240F;
+  --bad:#E58080;
+  --bad-soft:#331A1A;
+  --ok:#6FC59B;
+  --ok-soft:#12291F;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 120px}
+main{display:flex;flex-direction:column;gap:0}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 40px;border-bottom:2px solid var(--ink)}
+.eyebrow{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 18px
+}
+h1{
+  font-size:clamp(30px,5.2vw,50px);line-height:1.16;letter-spacing:-.022em;
+  font-weight:800;margin:0 0 18px;text-wrap:balance;max-width:20ch
+}
+.standfirst{font-size:clamp(16px,2vw,18.5px);color:var(--ink-2);max-width:62ch;margin:0;line-height:1.62}
+.meta-row{
+  display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink-3)
+}
+.meta-row b{color:var(--ink-2);font-weight:600}
+
+/* ---------- alert ---------- */
+.alert{
+  margin:36px 0 0;padding:24px 26px;border-radius:3px;
+  background:var(--warn-soft);border-left:4px solid var(--warn)
+}
+.alert-t{font-weight:750;font-size:18px;margin:0 0 10px;color:var(--ink);letter-spacing:-.01em}
+.alert p{margin:0 0 10px;color:var(--ink-2);font-size:15.5px}
+.alert p:last-child{margin-bottom:0}
+.dcount{
+  display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-weight:700;color:var(--warn);background:var(--surface);
+  padding:2px 9px;border-radius:3px;font-size:14px;border:1px solid var(--rule)
+}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 0;scroll-margin-top:20px}
+.sec-head{display:flex;gap:18px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:28px}
+.sec-num{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;
+  color:var(--accent);flex:none;padding-top:4px
+}
+h2{font-size:clamp(21px,3vw,27px);font-weight:750;letter-spacing:-.018em;margin:0;line-height:1.3;text-wrap:balance}
+h3{font-size:18px;font-weight:700;letter-spacing:-.012em;margin:38px 0 12px;line-height:1.4;text-wrap:balance}
+h4{font-size:15px;font-weight:700;margin:26px 0 8px;color:var(--ink);letter-spacing:-.005em}
+p{margin:0 0 15px;color:var(--ink-2);max-width:74ch}
+p.lead{color:var(--ink);font-size:17px}
+strong{color:var(--ink);font-weight:680}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+ul,ol{margin:0 0 16px;padding-left:22px;color:var(--ink-2);max-width:74ch}
+li{margin-bottom:7px}
+li::marker{color:var(--ink-3)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:0 0 22px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule-2);line-height:1.55}
+thead th{
+  background:var(--surface-2);font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  font-weight:700;color:var(--ink-2);white-space:nowrap;border-bottom:1px solid var(--rule)
+}
+tbody tr:last-child td{border-bottom:none}
+td{color:var(--ink-2)}
+td.k{color:var(--ink);font-weight:640}
+.num{font-variant-numeric:tabular-nums;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+caption{caption-side:bottom;text-align:left;padding:10px 14px;font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule-2)}
+
+/* ---------- badges ---------- */
+.b{
+  display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:3px;
+  white-space:nowrap;line-height:1.6
+}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+.b-neu{background:var(--surface-2);color:var(--ink-3)}
+.b-acc{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:24px 26px;margin:0 0 20px;box-shadow:var(--shadow)}
+.card>:last-child{margin-bottom:0}
+.card-t{font-weight:730;font-size:16.5px;margin:0 0 12px;letter-spacing:-.012em;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:22px}
+
+.rank{border-left:4px solid var(--rule)}
+.rank-1{border-left-color:var(--accent)}
+.rank-2{border-left-color:var(--ink-3)}
+.rank-3{border-left-color:var(--ink-3)}
+.rank-h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.rank-m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:var(--accent)}
+.score{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- formula ---------- */
+.fx{
+  background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:3px;padding:16px 18px;margin:0 0 18px;overflow-x:auto;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.85;color:var(--ink)
+}
+.fx .c{color:var(--ink-3)}
+pre{
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:4px;padding:16px 18px;
+  overflow-x:auto;margin:0 0 20px;font-size:12.5px;line-height:1.7;color:var(--ink)
+}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+p code,li code,td code{background:var(--surface-2);padding:1px 5px;border-radius:3px;color:var(--ink);border:1px solid var(--rule-2)}
+
+/* ---------- quadrant ---------- */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--rule);border:1px solid var(--rule);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.qc{background:var(--surface);padding:18px 20px;min-height:126px}
+.qc.hot{background:var(--accent-soft)}
+.qc-l{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:7px;text-transform:uppercase}
+.qc.hot .qc-l{color:var(--accent)}
+.qc-t{font-weight:720;font-size:15px;margin-bottom:5px;color:var(--ink)}
+.qc-d{font-size:13px;color:var(--ink-2);line-height:1.55}
+
+/* ---------- pipeline ---------- */
+.pipe{display:flex;flex-direction:column;gap:0;margin-bottom:24px}
+.step{display:grid;grid-template-columns:76px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule-2)}
+.step:last-child{border-bottom:none}
+.step-n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:var(--accent);padding-top:3px;letter-spacing:.04em}
+.step-b>:last-child{margin-bottom:0}
+.step-t{font-weight:700;font-size:15px;margin-bottom:4px;color:var(--ink)}
+.step-d{font-size:14px;color:var(--ink-2);margin-bottom:6px;line-height:1.6}
+.step-o{font-size:12.5px;color:var(--ink-3);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ---------- dashboard pages ---------- */
+.dash{border:1px solid var(--rule);border-radius:4px;background:var(--surface);margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow)}
+.dash-h{background:var(--surface-2);padding:13px 20px;border-bottom:1px solid var(--rule);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.dash-n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:var(--accent)}
+.dash-t{font-weight:720;font-size:15.5px;color:var(--ink)}
+.dash-b{padding:18px 20px}
+.dash-b>:last-child{margin-bottom:0}
+.dash-msg{font-size:13.5px;color:var(--ink);background:var(--accent-soft);padding:10px 14px;border-radius:3px;margin-top:12px;line-height:1.6}
+
+/* ---------- checklist ---------- */
+.chk{list-style:none;padding:0;margin:0 0 20px;counter-reset:c}
+.chk li{
+  counter-increment:c;padding:13px 0 13px 46px;border-bottom:1px solid var(--rule-2);
+  position:relative;margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.6
+}
+.chk li:last-child{border-bottom:none}
+.chk li::before{
+  content:counter(c,decimal-leading-zero);position:absolute;left:0;top:13px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;font-weight:700;
+  color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:3px
+}
+.chk b{display:block;color:var(--ink);font-weight:680;margin-bottom:2px;font-size:15px}
+
+hr.thick{border:none;border-top:2px solid var(--ink);margin:64px 0 0}
+.foot{padding:32px 0 0;font-size:13px;color:var(--ink-3);max-width:74ch}
+.foot p{color:var(--ink-3);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="masthead">
+  <p class="eyebrow">2026 BIG DATA 활용대회 · 개인 참가 전략 브리프</p>
+  <h1>하차는 많은데, 머물지 않는 역</h1>
+  <p class="standfirst">부산 도시철도 역세권의 <b>체류 전환 실패 구간</b>을 공개데이터만으로 진단하고, 생활상권 재생 우선순위를 제안하는 개인 참가 연구설계. 대회 규정 검증 → 데이터 실사 → 주제 12개 평가 → 1순위 심층설계 → <b>공식 서식 10페이지 배분</b> → 실행계획.</p>
+  <div class="meta-row">
+    <span><b>작성일</b> 2026-08-13</span>
+    <span><b>개정</b> 공식 작성 서식 반영</span>
+    <span><b>대상 대회</b> 2026 BIG DATA 활용대회 (부산)</span>
+    <span><b>참가 형태</b> 1인</span>
+    <span><b>검증 원칙</b> 미확인 항목은 &ldquo;확인되지 않음&rdquo;으로 명시</span>
+  </div>
+</header>
+
+<div class="alert">
+  <p class="alert-t">먼저: 일정 전제가 틀렸습니다</p>
+  <p>보내주신 계획은 &ldquo;2026-08-13 → 2026-10-29&rdquo; 전 기간을 프로젝트 수행 기간으로 잡고 있습니다. 그러나 공식 페이지 기준 <b>실제 제출 마감은 2026년 9월 18일(금) 17:00</b>입니다. 10월 29일은 <b>서류평가를 통과한 본선 14개 팀만</b> 참여하는 최종 발표평가일입니다.</p>
+  <p>즉 오늘부터 진짜 마감까지는 <span class="dcount">D-36</span> 이며, 9/23~10/29의 5주는 <b>선발된 이후에만</b> 주어지는 보너스 기간입니다. 이 브리프의 일정(14장)은 이 사실에 맞춰 재설계했습니다.</p>
+  <p style="margin-bottom:0">출처: <a href="https://www.dxchallenge.co.kr/dataanalysis-2026">dxchallenge.co.kr/dataanalysis-2026</a> (2026-08-13 확인)</p>
+</div>
+
+<main>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">01</span><h2>대회 규정 검증 — 확인된 것과 확인되지 않은 것</h2></div>
+
+  <p class="lead">먼저 혼동을 정리합니다. 2026년 부산에는 이름이 비슷한 데이터 대회가 <b>최소 3개</b> 있고, 그중 선생님 일정과 맞는 것은 하나뿐입니다.</p>
+
+  <div class="tw">
+  <table>
+    <caption>부산권 2026년 데이터 대회 비교 — 셋 중 하나만 아직 열려 있습니다</caption>
+    <thead><tr><th>대회명</th><th>접수기간</th><th>개인 참가</th><th>현재 상태</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="k">2026 BIG DATA 활용대회<br><span class="b b-acc">이것이 목표 대회</span></td>
+        <td>2026.6.25 ~ <b>9.18(금) 17:00</b></td>
+        <td>가능 (1~4인 팀)</td>
+        <td><span class="b b-ok">접수 중</span></td>
+      </tr>
+      <tr>
+        <td class="k">2026년 부산광역시 공공데이터·AI 활용 창업경진대회</td>
+        <td>2026.4.29 ~ 6.25</td>
+        <td>창업·예비창업자 대상</td>
+        <td><span class="b b-bad">마감</span></td>
+      </tr>
+      <tr>
+        <td class="k">DIVE 2026 글로벌 데이터 해커톤</td>
+        <td>~2026.6.24 / 행사 7.25~26</td>
+        <td><b>불가</b> (2~4인 팀만)</td>
+        <td><span class="b b-bad">종료</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13px;color:var(--ink-3)">출처: <a href="https://www.dxchallenge.co.kr/dataanalysis-2026">2026 빅데이터활용대회</a> · <a href="https://www.busan.go.kr/nhot/1729973">부산시 창업경진대회 공고</a> · <a href="https://www.dxchallenge.co.kr/dive-2026">DIVE 2026</a></p>
+
+  <h3>A~G 항목별 검증 결과</h3>
+  <div class="tw">
+  <table>
+    <caption>✅ 공식 페이지 원문 확인 · ⚠️ 간접·부분 확인 · ❌ 확인되지 않음. 원문은 2026-08-13 <a href="https://www.dxchallenge.co.kr/dataanalysis-2026">dxchallenge.co.kr/dataanalysis-2026</a>에서 직접 추출.</caption>
+    <thead><tr><th style="width:15%">질문</th><th style="width:16%">항목</th><th>확인 내용</th><th style="width:8%">상태</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6" class="k">A. 규정·일정</td><td class="k">대회명</td><td>2026 BIG DATA 활용대회 (Big Data 활용 대회)</td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">접수기간</td><td>2026년 6월 25일(목) ~ <b>9월 18일(금) 17:00</b></td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">서류평가 발표</td><td>9월 23일(수)</td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">분석·발표 준비</td><td>9월 23일(수) ~ 10월 29일(목)</td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">최종 발표평가</td><td>10월 29일(목), <b>본선 진출 14개 팀</b> 발표 심사</td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">시상</td><td>총상금 650만 원 및 <b>부산광역시장상</b></td><td><span class="b b-ok">✅</span></td></tr>
+
+      <tr><td rowspan="2" class="k">B. 제출 요건</td><td class="k">신청 방법</td><td>온라인 신청 폼 → <a href="https://forms.gle/L2YxYJNDhXoyGgtDA">forms.gle/L2YxYJNDhXoyGgtDA</a></td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">제출물 규격</td><td><b>10페이지 이하(표지 제외) 준수 필요.</b> 양식 가감 가능, 목차 변경 가능. 별도 엑셀·한글 데이터 관련 파일 제출 필요. <span class="b b-acc">서식 PDF 확인</span></td><td><span class="b b-ok">✅</span></td></tr>
+      <tr><td class="k">제출 서류 구성</td><td>붙임1 개인정보 수집·이용 동의서(<b>서명 필요</b>) / 붙임2 또는 붙임3 부문별 보고서 / 붙임4 추가 가점표 <span class="b b-acc">서식 PDF 확인</span></td><td><span class="b b-ok">✅</span></td></tr>
+
+      <tr><td class="k">C. 개인 참가</td><td class="k">참가대상</td><td>&ldquo;데이터 활용에 관심 있는 국민 누구나 <b>(1~4인 팀)</b>&rdquo; → <b>1인 참가 명시적으로 허용</b></td><td><span class="b b-ok">✅</span></td></tr>
+
+      <tr><td class="k" rowspan="2">D. 평가기준</td><td class="k">심사기준·배점</td><td>배점표는 여전히 <b>확인되지 않음</b>. 2단계 구조(서류평가 → 발표평가)만 확인</td><td><span class="b b-bad">❌</span></td></tr>
+      <tr><td class="k">가점 항목</td><td><b>붙임4에 가점 항목이 명시됨</b> — ① <b>데이터 오픈랩 방문</b>(방문일시·방문자·사용데이터 기재) ② <b>Big-데이터웨이브 사용</b>(데이터명 및 <b>브라이텍스</b> 사용결과 캡처). <b>배점 크기는 확인되지 않음</b> <span class="b b-acc">서식 PDF 확인</span></td><td><span class="b b-ok">✅</span></td></tr>
+
+      <tr><td class="k">E. 트랙 구분</td><td class="k">부문</td><td><b>2026년 2개 부문 확정</b> — <b>① 빅데이터 분석 및 시각화</b>(붙임2) / <b>② 행정 공유데이터 발굴 및 활용 방안</b>(붙임3). <b>우리 목표는 ①번</b>. ②번은 &ldquo;타 행정기관이 필요로 하는 부산시 보유 데이터를 발굴·제안&rdquo;하는 완전히 다른 성격이며, 분석이 아니라 <b>데이터 개방 제안</b>입니다 <span class="b b-acc">서식 PDF 확인</span></td><td><span class="b b-ok">✅</span></td></tr>
+
+      <tr><td class="k">F. 데이터 제한</td><td class="k">활용 데이터</td><td>&ldquo;부산 빅데이터 혁신센터가 제공하는 <b>오픈랩 데이터</b> 및 부산광역시 <b>Big-데이터웨이브</b> 및 <b>공공데이터</b>를 기반으로&rdquo; — 이 3종이 명시된 기반. 외부 데이터 금지 문구는 <b>없음</b>. 서식에도 &ldquo;제공한 민간데이터 외 <b>추가 활용한 민간데이터 있을 시 반드시 기재</b>&rdquo;라고만 되어 있어 <b>외부 데이터 허용</b>이 확인됨</td><td><span class="b b-ok">✅</span></td></tr>
+
+      <tr><td class="k">G. 오픈랩 제공</td><td class="k">참가자 접근</td><td>접근 <b>절차</b>는 여전히 확인되지 않음. 다만 붙임4가 &ldquo;방문일시·방문자&rdquo;를 적게 되어 있으므로 <b>참가자가 직접 방문하는 구조</b>임이 확인됨. 서식 예시에 <b>&ldquo;동백전 사용내역&rdquo;(csv, 부산 빅데이터 오픈랩)</b>이 기재되어 있어 <b>오픈랩에 지역화폐 결제 데이터가 있다는 것이 확인</b>됨</td><td><span class="b b-warn">⚠️</span></td></tr>
+
+      <tr><td class="k">주최·주관</td><td class="k">운영주체</td><td>사이트 운영은 부산 빅데이터 혁신센터. <b>2025년</b> 기준 주최 부산광역시 / 주관 부산테크노파크. 2026년 주최·주관 표기는 페이지에서 확인 안 됨</td><td><span class="b b-warn">⚠️</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--warn)">
+    <p class="card-t">남은 미확인 사항과 확인 방법</p>
+    <p>공식 <b>작성 서식 PDF</b>를 확보하면서 부문 구분·제출 분량·제출 서류 구성·가점 항목이 모두 해결됐습니다. 남은 것은 두 가지입니다.</p>
+    <ol style="margin-bottom:0">
+      <li><b>서류평가 심사기준과 배점</b> — 여전히 확인되지 않음. 부산테크노파크 <b>051-744-8495 / 8496</b>으로 문의. 함께 물을 것: <b>가점(붙임4)의 배점 크기</b>가 얼마인지.</li>
+      <li><b>오픈랩 방문 절차·예약 방법</b> — 붙임4가 방문일시를 적게 되어 있으므로 <b>방문 자체가 가점</b>입니다. 같은 통화에서 &ldquo;개인 참가자도 방문 가능한지, 예약은 어떻게 하는지, 9월 초에 가능한 날짜가 있는지&rdquo;를 물으십시오.</li>
+      <li><b>2025년 수상작 열람</b> — 대회 페이지 &ldquo;2025 빅데이터 활용대회 다시보기&rdquo;. 10페이지에 무엇을 담아야 하는지 감을 잡는 가장 빠른 방법입니다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">02</span><h2>데이터 실사 — 실제로 손에 넣을 수 있는 것</h2></div>
+
+  <p class="lead">이 장의 원칙: <b>제가 이번에 직접 열어 확인한 것만 ✅</b>로 표시했습니다. 존재는 알지만 이번에 검증하지 않은 것은 ⚠️로 구분했고, 요청하신 28개 분류 중 검증 데이터가 없는 항목은 <b>포털 검색 경로만</b> 드립니다. 없는 데이터셋을 지어내지 않았습니다.</p>
+
+  <h3>A그룹 — 집에서 바로 받아서 분석 가능 (핵심 자산)</h3>
+  <div class="tw">
+  <table>
+    <caption>모두 2026-08-13 직접 확인. 이 6개만으로 1순위 주제가 완결됩니다.</caption>
+    <thead><tr><th style="width:20%">데이터셋 / 제공기관</th><th style="width:9%">공개</th><th>기간·주기·단위</th><th>주요 변수</th><th style="width:13%">활용</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="k">부산교통공사_<b>시간대별 승하차인원</b><br><a href="https://www.data.go.kr/data/3057229/fileData.do">data.go.kr/data/3057229</a></td>
+        <td><span class="b b-ok">공개</span><br><span class="b b-neu">로그인 불필요</span></td>
+        <td>2026.1~6 (최신 수정 2026-07-22)<br>과거 연도별 파일 별도 제공<br><b>월 갱신 · 역×일자×시간대</b><br>파일당 약 40,544행 CSV</td>
+        <td><code>sta_cd</code> 역번호, <code>sta_nm</code> 역명, <code>ymd</code> 일자, <code>dow</code> 요일, <code>gubn</code> 승/하차, <code>sum</code> 합계, <code>t_0102</code>~<code>t_2401</code> <b>24개 시간대</b></td>
+        <td><b>1순위 주제의 뼈대.</b> 시간 해상도가 있는 공개 데이터 중 최상급</td>
+      </tr>
+      <tr>
+        <td class="k">부산교통공사_<b>도시철도역사정보</b><br><a href="https://www.data.go.kr/data/15043686/fileData.do">data.go.kr/data/15043686</a></td>
+        <td><span class="b b-ok">공개</span></td>
+        <td>수정 2025-09-11 · 역 단위<br>CSV/JSON/XML</td>
+        <td>역사명, 노선번호, 노선명, 영문·한자명, <b>환승역 구분</b>, <b>위도·경도</b>, 역사 전화번호</td>
+        <td>승하차 데이터에 <b>좌표를 붙이는 필수 조인키</b></td>
+      </tr>
+      <tr>
+        <td class="k"><b>소상공인시장진흥공단_상가(상권)정보</b><br><a href="https://www.data.go.kr/data/15083033/fileData.do">data.go.kr/data/15083033</a></td>
+        <td><span class="b b-ok">공개</span><br><span class="b b-warn">로그인 필요</span></td>
+        <td>최신 <b>20260630</b> (2026 2분기)<br><b>분기 갱신</b> · 개별 점포 단위<br>CSV · 이용허락 제한 없음</td>
+        <td>상가업소번호, 상호명, <b>업종 대분류(10)/중분류(75)/소분류(247)</b>, 표준산업분류, 지번·도로명주소, <b>경도·위도</b></td>
+        <td>역세권 <b>상업 공급량·업종 다양성</b> 산출</td>
+      </tr>
+      <tr>
+        <td class="k">부산교통공사_<b>역사 건축현황</b><br><a href="https://www.data.go.kr/data/15043687/fileData.do">data.go.kr/data/15043687</a></td>
+        <td><span class="b b-ok">공개</span></td>
+        <td>20210305 · 역 단위 · 정적</td>
+        <td><b>114개 역사</b>의 호선, 역사면적, 역형식, 층수, <b>지하역사 심도</b>, 준공년도</td>
+        <td>역 노후도·규모 통제변수</td>
+      </tr>
+      <tr>
+        <td class="k"><b>한국관광 데이터랩</b> / 한국관광공사<br><a href="https://datalab.visitkorea.or.kr/">datalab.visitkorea.or.kr</a></td>
+        <td><span class="b b-ok">공개</span><br><span class="b b-warn">설문 응답 후 다운로드</span></td>
+        <td>월간 <b>최대 18개월</b> / 연간<br><b>시군구 단위</b> (부산 구·군)<br>EXCEL·CSV 다운로드 버튼 존재</td>
+        <td><b>이동통신 기반 방문자수</b>, <b>신용카드 관광소비액</b>(업종별), 내비게이션 검색건수, 숙박·체류, SNS 언급량</td>
+        <td>카드·통신 데이터를 <b>오픈랩 방문 없이</b> 얻는 유일한 공개 경로</td>
+      </tr>
+      <tr>
+        <td class="k">부산관광공사_<b>관광실태조사</b><br><a href="https://www.data.go.kr/data/15117366/fileData.do">data.go.kr/data/15117366</a></td>
+        <td><span class="b b-ok">공개</span></td>
+        <td>20241231 · 설문 응답 단위<br>내국인 1,063 / 외국인 1,060명</td>
+        <td>방문목적, 체류일수, 지출, 만족도 등 설문 항목 (상세 코드북 확인 필요)</td>
+        <td>정량 결과를 <b>행태로 해석</b>하는 보조 근거</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>B그룹 — 공개지만 제약이 있는 데이터</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:24%">데이터셋</th><th style="width:11%">상태</th><th>제약과 판단</th></tr></thead>
+    <tbody>
+      <tr><td class="k">부산광역시_버스노선별 승하차 정보<br><a href="https://www.data.go.kr/data/15123610/fileData.do">data.go.kr/data/15123610</a></td><td><span class="b b-warn">최신성 결함</span></td><td>노선번호·정류장순서·정류장코드·정류장명·시간별 승하차 제공. 그러나 <b>최신 파일이 20230731</b>. 2026년 도시철도 데이터와 시점이 3년 어긋납니다. <b>주 분석축으로 쓰면 심사에서 지적당합니다.</b> 보조·정성 근거로만 쓰세요.</td></tr>
+      <tr><td class="k">부산광역시_버스 정류소 정보(SHP)<br><a href="https://www.data.go.kr/data/15084251/fileData.do">data.go.kr/data/15084251</a></td><td><span class="b b-ok">사용 가능</span></td><td>20250121. 정류소ID·명·GPS좌표·구분. <b>공간 데이터로는 최신</b>이라 버스 접근성 지표에 쓸 수 있음(승하차량 없이 정류장 밀도만).</td></tr>
+      <tr><td class="k">부산교통공사_월별 역별 <b>권종별</b> 승하차<br><a href="https://www.data.go.kr/data/15128561/fileData.do">data.go.kr/data/15128561</a></td><td><span class="b b-warn">최신성 결함</span></td><td>권종(일반·청소년·경로 등)으로 <b>연령대 대리변수</b>를 만들 수 있는 귀한 데이터인데 <b>20231231까지</b>. 고령 주제(3순위 후보)의 최대 약점이 바로 이것입니다.</td></tr>
+      <tr><td class="k">Big-데이터웨이브 (부산 공공데이터 포털)<br><a href="https://data.busan.go.kr/bdip/opendata/dataSet.do">data.busan.go.kr</a></td><td><span class="b b-ok">카탈로그 확인</span></td><td>16개 분야(교육·국토관리·공공행정·재정·산업고용·사회복지·식품건강·문화관광·보건의료·재난안전·교통물류·환경·과학기술·해양농축·법률·통일외교). 제공형태 FILE/API/LINK/<b>SHP</b>, 시각화 SHEET/CHART/MAP, 목록 다운로드 지원. <b>대회가 명시한 기반 포털이므로 반드시 인용하세요.</b> 개별 데이터셋은 주제 확정 후 검색.</td></tr>
+      <tr><td class="k">부산관광공사_부산관광산업 동향분석<br><a href="https://www.data.go.kr/data/15123637/fileData.do">data.go.kr/data/15123637</a></td><td><span class="b b-ok">사용 가능</span></td><td>20241231. 보고서형 자료. 원자료가 아니라 <b>배경·선행연구 인용용</b>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>요청하신 28개 분류 — 정직한 커버리지 보고</h3>
+  <p>28개 전부에 검증된 데이터셋을 붙이는 것은 이번 조사 범위에서 불가능했고, 억지로 채우면 지어내는 것이 됩니다. 실제 상태는 다음과 같습니다.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:22%">분류</th><th style="width:14%">상태</th><th>비고 / 검색 경로</th></tr></thead>
+    <tbody>
+      <tr><td class="k">대중교통 · 교통</td><td><span class="b b-ok">✅ 검증 완료</span></td><td>위 A·B그룹 참조. <b>부산에서 가장 강한 공개 데이터 영역</b></td></tr>
+      <tr><td class="k">상권 · 소매 · 음식점</td><td><span class="b b-ok">✅ 검증 완료</span></td><td>상가(상권)정보 20260630에 음식·소매·숙박 업종이 모두 포함</td></tr>
+      <tr><td class="k">관광 · 카드소비 · 유동인구</td><td><span class="b b-ok">✅ 검증 완료</span></td><td>한국관광 데이터랩이 통신·카드를 <b>시군구 집계</b>로 공개. 원단위(raw)는 아님</td></tr>
+      <tr><td class="k">인구 · 행정통계</td><td><span class="b b-ok">✅ 경로 확인</span></td><td><a href="https://jumin.mois.go.kr/">주민등록 인구통계(행안부)</a> · <a href="https://kosis.kr/">KOSIS</a> · <a href="https://data.busan.go.kr/bdip/statistics/bStat.do">부산 통계</a></td></tr>
+      <tr><td class="k">공간 / GIS</td><td><span class="b b-ok">✅ 검증 완료</span></td><td>역사 위·경도, 상가 위·경도, 버스정류소 SHP — <b>좌표 3종 확보</b>. 별도 GIS 파일 없이도 공간분석 가능</td></tr>
+      <tr><td class="k">숙박</td><td><span class="b b-warn">⚠️ 부분</span></td><td>상가정보 업종분류 및 관광 데이터랩 숙박 지표로 <b>간접</b> 접근</td></tr>
+      <tr><td class="k">부동산 · 고용 · 사업체 · 산업<br>환경 · 기상 · 재난안전 · 보건의료<br>복지 · 교육 · 에너지 · 해양항만<br>물류 · 외국인</td><td><span class="b b-bad">❌ 미검증</span></td><td><b>이번에 개별 데이터셋을 열어보지 않았습니다.</b> 해당 분야 포털이 존재한다는 것은 알려져 있으나, 검증 없이 URL·변수·기간을 적으면 지어내는 것이 됩니다. 필요해지면 <a href="https://www.data.go.kr/">data.go.kr</a> 및 <a href="https://data.busan.go.kr/bdip/opendata/dataSet.do">Big-데이터웨이브</a> 분야별 검색으로 <b>그때 확인</b>하십시오. 1순위 주제는 이 분야들이 없어도 완결됩니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">03</span><h2>데이터 오픈랩 — 냉정한 평가</h2></div>
+
+  <div class="alert" style="margin:0 0 26px">
+    <p class="alert-t">서식 확인 후 방침이 바뀌었습니다</p>
+    <p style="margin-bottom:0">붙임4가 <b>&ldquo;데이터 오픈랩 방문&rdquo;과 &ldquo;Big-데이터웨이브 사용&rdquo;을 명시적 가점 항목</b>으로 두고 있습니다. 따라서 방침은 <b>&ldquo;쓰지 마라&rdquo;가 아니라 &ldquo;주 분석을 걸지는 말되, 방문은 반드시 하라&rdquo;</b>로 조정합니다. 아래 A~D 분류는 그대로 유효하지만, D그룹의 의미는 <b>&ldquo;쓰지 말 것&rdquo;이 아니라 &ldquo;제출 성패를 여기에 걸지 말 것&rdquo;</b>으로 읽으십시오.</p>
+  </div>
+
+  <p class="lead">핵심 원칙은 유지됩니다: <b>9/18 제출본의 결론은 공개데이터만으로 성립해야 합니다.</b> 오픈랩 데이터는 <b>결론을 보강하는 재료</b>이지 <b>결론의 전제</b>가 되어서는 안 됩니다. 접근 절차·소요시간·반출 규정이 아직 확인되지 않았기 때문입니다.</p>
+
+  <div class="tw">
+  <table>
+    <caption>busanbigdata.kr은 JavaScript 기반 사이트라 서버 응답에 본문이 포함되지 않아, 공개 웹에서 상세 확인이 불가능했습니다.</caption>
+    <thead><tr><th style="width:26%">항목</th><th style="width:12%">상태</th><th>확인 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="k">기관 존재 / 성격</td><td><span class="b b-ok">✅</span></td><td>부산 빅데이터 혁신센터 — &ldquo;부산 데이터 산업 생태계 기획, 데이터 사업 발굴, 기업 육성 등 데이터산업 생태계 조성을 위한 거점 공간&rdquo; (사이트 메타 설명 원문). 부산테크노파크 운영. <a href="https://busanbigdata.kr/">busanbigdata.kr</a></td></tr>
+      <tr><td class="k">데이터 오픈랩 소개 페이지</td><td><span class="b b-ok">✅ URL만</span></td><td><a href="https://busanbigdata.kr/intro-data-lab">busanbigdata.kr/intro-data-lab</a> — 페이지 존재는 확인. <b>본문 내용은 확인 불가</b></td></tr>
+      <tr><td class="k">데이터 카탈로그</td><td><span class="b b-warn">⚠️</span></td><td><code>/bigdata/detail/{id}</code> 형태의 개별 데이터 상세 페이지가 존재. <b>목록·건수·데이터명은 확인되지 않음</b></td></tr>
+      <tr><td class="k">보유 데이터 — 확인된 것</td><td><span class="b b-ok">✅</span></td><td><b>동백전 사용내역 (csv)</b> — 공식 작성 서식의 활용데이터 표 예시에 출처 &ldquo;부산 빅데이터 오픈랩&rdquo;으로 명시되어 있습니다. 부산 지역화폐 결제 데이터이므로 <b>사실상 카드 소비 데이터</b>입니다. <b>우리 주제와 직접 연결됩니다</b> — 역세권 상업 공급 프록시를 실제 결제액으로 대체할 수 있습니다</td></tr>
+      <tr><td class="k">보유 데이터 — 그 외</td><td><span class="b b-warn">⚠️ 간접</span></td><td>검색엔진 요약 수준에서 <b>유동인구 · 교통카드 · 신용카드</b> 관련 자료가 언급됨. <b>1차 출처로 확인하지 못했으므로 신뢰하지 마십시오.</b> 제공사·기간·단위 모두 확인되지 않음</td></tr>
+      <tr><td class="k">위치</td><td><span class="b b-warn">⚠️</span></td><td>부산 해운대구 센텀 일대로 언급됨. <b>정확 주소 확인되지 않음</b></td></tr>
+      <tr><td class="k">이용대상 · 신청절차 · 예약<br>운영시간 · 설치 소프트웨어<br>결과물 반출 규정 · 반출 심의</td><td><span class="b b-bad">❌</span></td><td colspan="1"><b>전 항목 확인되지 않음.</b> 특히 <b>반출 규정</b>이 확인되지 않는다는 점이 결정적입니다 — 분석 결과를 대회 제출물로 가져올 수 있는지조차 모르는 상태입니다</td></tr>
+      <tr><td class="k">개인 참가자 이용 가능 여부</td><td><span class="b b-bad">❌</span></td><td>확인되지 않음</td></tr>
+      <tr><td class="k">문의 연락처</td><td><span class="b b-warn">⚠️</span></td><td>051-744-8496 (부산테크노파크 대회 공고에 병기된 회선). <b>오픈랩 전용 회선인지는 확인되지 않음</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>A / B / C / D 분류</h3>
+  <div class="grid2">
+    <div class="card" style="border-left:4px solid var(--ok)">
+      <p class="card-t">A. 집에서 받아 분석 가능</p>
+      <p style="margin-bottom:0">도시철도 시간대별 승하차 · 도시철도역사정보 · 역사 건축현황 · 상가(상권)정보 · 한국관광 데이터랩 · 관광실태조사 · 버스정류소 SHP · Big-데이터웨이브 파일데이터 · KOSIS · 주민등록 인구통계<br><br><b>→ 이것만으로 대회를 완주할 수 있습니다.</b></p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--warn)">
+      <p class="card-t">B. 오픈랩 방문이 필요한 데이터</p>
+      <p style="margin-bottom:0">카드 소비 원단위, 통신 유동인구 원단위, 교통카드 원단위 등으로 <b>추정</b>되나 <b>구성·절차 모두 확인되지 않음</b>.<br><br>확인 방법은 하나뿐입니다 — <b>전화</b>.</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--warn)">
+      <p class="card-t">C. 추가 승인이 필요한 데이터</p>
+      <p style="margin-bottom:0">Big-데이터웨이브 <b>데이터 제공 신청</b> 경로가 존재하며, 미개방 공공데이터는 <b>제공여부 심의</b>를 거칩니다. <a href="https://data.busan.go.kr/bdip/opendata/dataProvisionRequest.do">신청 페이지</a><br><br><b>심의 소요기간이 확인되지 않아 36일 일정에 넣을 수 없습니다.</b></p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--bad)">
+      <p class="card-t">D. 결론을 의존하면 안 되는 데이터</p>
+      <p style="margin-bottom:0"><b>오픈랩 전용 데이터</b>와 <b>심의가 필요한 데이터</b>.<br><br>이유: 접근 절차·소요기간·반출 규정이 <b>셋 다 미확인</b>. 하나만 어긋나도 9/18에 제출할 것이 없어집니다.<br><br><b>단, 방문은 가점이므로 별도로 추진하십시오.</b> 방문해서 얻은 것은 &lsquo;보강&rsquo;으로 쓰고, 못 얻어도 제출본은 그대로 성립하게 설계합니다.</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--ok)">
+    <p class="card-t">확정 방침 — 가점 2개를 모두 챙기는 방법</p>
+    <p><b>① Big-데이터웨이브 가점 (난이도 낮음, 반드시 확보)</b><br>붙임4는 &ldquo;데이터명 및 <b>브라이텍스</b> 사용결과 캡처&rdquo;를 요구합니다. 즉 데이터를 내려받는 것만으로는 부족하고, <b>플랫폼 내 분석도구를 실제로 써서 화면을 캡처</b>해야 합니다. 데이터웨이브에서 교통·상권 관련 데이터 1종을 골라 간단한 집계·차트를 만들고 캡처해 두십시오. <b>반나절이면 끝나는데 가점입니다.</b></p>
+    <p style="margin-bottom:0"><b>② 오픈랩 방문 가점 (난이도 중간, 9월 초 목표)</b><br>전화로 예약 절차를 확인하고 <b>9월 첫째 주에 방문 일정</b>을 잡으십시오. 목표 데이터는 <b>동백전 사용내역</b>입니다 — 우리 주제의 &lsquo;상업 공급 프록시&rsquo;를 <b>실제 결제 데이터로 검증</b>할 수 있어, 가점과 분석 품질을 동시에 가져갑니다. 반출이 안 되면 <b>현장에서 집계표만 메모해 와도</b> 보고서의 검증 절에 쓸 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">04</span><h2>후보 주제 12개와 가중 평가</h2></div>
+
+  <p class="lead">요청하신 &ldquo;문제 · 대상 · 데이터 · 분석질문 · KPI · 개입&rdquo; 6요소를 모두 갖춘 주제만 올렸습니다. 평가 기준은 요청하신 12개인데 가중치는 11개만 주셨습니다(<b>면접 설명력에 가중치 누락</b>). 면접 설명력은 <b>비가중 진단 지표</b>로 별도 표기했습니다.</p>
+
+  <div class="tw">
+  <table>
+    <caption>가중치: 데이터가용성10 · 품질10 · 결합성10 · 분석깊이10 · 독창성10 · 정책관련성15 · 시각화5 · 모델링5 · 개인실현성10 · 수상가능성10 · 포트폴리오5 = 100%</caption>
+    <thead><tr><th style="width:4%">#</th><th style="width:30%">주제</th><th class="num">가용</th><th class="num">품질</th><th class="num">결합</th><th class="num">깊이</th><th class="num">독창</th><th class="num">정책</th><th class="num">시각</th><th class="num">모델</th><th class="num">실현</th><th class="num">수상</th><th class="num">포폴</th><th class="num" style="width:7%">가중합</th></tr></thead>
+    <tbody>
+      <tr style="background:var(--accent-soft)">
+        <td class="k">T1</td><td class="k"><b>하차는 많은데 머물지 않는 역</b><br><span style="font-size:12px;color:var(--ink-3)">역세권 체류전환 실패 구간 진단 → 생활상권 재생 우선순위</span></td>
+        <td class="num">10</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">10</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">10</td><td class="num"><b>9.15</b></td>
+      </tr>
+      <tr>
+        <td class="k">T4</td><td class="k">관광 부하의 생활권 전가<br><span style="font-size:12px;color:var(--ink-3)">해운대·광안리 역세권에서 관광 통행과 주민 통행 분리</span></td>
+        <td class="num">9</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">6</td><td class="num">9</td><td class="num">8</td><td class="num">8</td><td class="num"><b>8.30</b></td>
+      </tr>
+      <tr>
+        <td class="k">T2</td><td class="k">심야 이동수요와 대중교통 공백<br><span style="font-size:12px;color:var(--ink-3)">막차 전후 역별 수요 vs 심야버스 커버리지</span></td>
+        <td class="num">9</td><td class="num">9</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">10</td><td class="num">8</td><td class="num">5</td><td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num"><b>8.10</b></td>
+      </tr>
+      <tr>
+        <td class="k">T3</td><td class="k">고령 이용객 집중역의 접근성 부정합<br><span style="font-size:12px;color:var(--ink-3)">권종별 승하차 × 역 심도·층수 × 엘리베이터</span></td>
+        <td class="num">8</td><td class="num">7</td><td class="num">8</td><td class="num">7</td><td class="num">9</td><td class="num">10</td><td class="num">8</td><td class="num">4</td><td class="num">8</td><td class="num">8</td><td class="num">7</td><td class="num"><b>7.95</b></td>
+      </tr>
+      <tr>
+        <td class="k">T5</td><td class="k">업종 편중 역세권의 공실 리스크 조기경보<br><span style="font-size:12px;color:var(--ink-3)">업종 포트폴리오 집중도 × 수요 변동성</span></td>
+        <td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num">8</td><td class="num">7</td><td class="num">7</td><td class="num">8</td><td class="num">7</td><td class="num">9</td><td class="num">7</td><td class="num">9</td><td class="num"><b>7.75</b></td>
+      </tr>
+      <tr>
+        <td class="k">T9</td><td class="k">통근 방향 불균형과 베드타운화 지수<br><span style="font-size:12px;color:var(--ink-3)">오전 승차 편중도 → 직주근접 취약 생활권</span></td>
+        <td class="num">10</td><td class="num">9</td><td class="num">5</td><td class="num">7</td><td class="num">6</td><td class="num">8</td><td class="num">7</td><td class="num">5</td><td class="num">10</td><td class="num">7</td><td class="num">7</td><td class="num"><b>7.55</b></td>
+      </tr>
+      <tr>
+        <td class="k">T6</td><td class="k">대학가 역세권의 학기·방학 수요 절벽<br><span style="font-size:12px;color:var(--ink-3)">계절 변동성 × 상권 업종구성 생존</span></td>
+        <td class="num">9</td><td class="num">8</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">6</td><td class="num">9</td><td class="num">6</td><td class="num">8</td><td class="num"><b>7.25</b></td>
+      </tr>
+      <tr>
+        <td class="k">T8</td><td class="k">신규 역 개통 후 상권 형성 지연 구간<br><span style="font-size:12px;color:var(--ink-3)">개통 시점 대비 상업 공급 반응 시차</span></td>
+        <td class="num">7</td><td class="num">7</td><td class="num">6</td><td class="num">8</td><td class="num">8</td><td class="num">7</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num"><b>7.00</b></td>
+      </tr>
+      <tr>
+        <td class="k">T12</td><td class="k">도시철도 접근성 사각지대<br><span style="font-size:12px;color:var(--ink-3)">역 미접근 생활권의 버스 의존도</span></td>
+        <td class="num">7</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">5</td><td class="num">9</td><td class="num">8</td><td class="num">4</td><td class="num">8</td><td class="num">6</td><td class="num">6</td><td class="num"><b>6.70</b></td>
+      </tr>
+      <tr>
+        <td class="k">T7</td><td class="k"><b>관광객 유입 대비 소비 전환율 격차</b> <span class="b b-neu">선생님 예시안</span><br><span style="font-size:12px;color:var(--ink-3)">구·군 단위 방문자수 vs 관광소비액</span></td>
+        <td class="num">8</td><td class="num">6</td><td class="num">5</td><td class="num">5</td><td class="num">4</td><td class="num">8</td><td class="num">7</td><td class="num">3</td><td class="num">9</td><td class="num">5</td><td class="num">6</td><td class="num"><b>6.20</b></td>
+      </tr>
+      <tr>
+        <td class="k">T11</td><td class="k">외국인 동선과 다국어 인프라 부정합</td>
+        <td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">6</td><td class="num">8</td><td class="num">8</td><td class="num">7</td><td class="num">4</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num"><b>6.15</b></td>
+      </tr>
+      <tr>
+        <td class="k">T10</td><td class="k">폭염·강우 시 대중교통 이용 변화</td>
+        <td class="num">5</td><td class="num">6</td><td class="num">5</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">5</td><td class="num">7</td><td class="num"><b>5.90</b></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>면접 설명력 (비가중 진단)</h4>
+  <p>T1 <b>10</b> · T2 <b>9</b> · T4 <b>8</b> · T5 <b>8</b> · T3 <b>8</b> · T9 <b>7</b> · T7 <b>6</b>. T1이 최고인 이유는 &ldquo;누적 하차에서 누적 승차를 빼면 그 역 주변에 아직 남아 있는 사람 수&rdquo;라는 <b>한 문장으로 핵심 아이디어가 전달</b>되기 때문입니다. 면접에서 화이트보드 없이 설명 가능한 지표가 가장 강합니다.</p>
+
+  <div class="card" style="border-left:4px solid var(--warn)">
+    <p class="card-t">선생님이 예시로 주신 T7을 왜 10위로 내렸는지</p>
+    <p>&ldquo;관광 유입 대비 소비 전환율&rdquo;은 직관적으로 좋아 보이지만 <b>데이터가 주제를 감당하지 못합니다.</b></p>
+    <ul style="margin-bottom:0">
+      <li><b>표본이 너무 작습니다.</b> 한국관광 데이터랩은 시군구 단위이므로 부산은 <b>16개 구·군 × 월</b>. 18개월치를 다 써도 288행이고, 회귀를 돌려도 자유도가 부족해 &ldquo;그래서 통계적으로 뭐가 유의한가&rdquo;에 답하기 어렵습니다.</li>
+      <li><b>원자료가 아니라 집계·비율입니다.</b> 데이터랩은 &ldquo;기초지자체 비율&rdquo; 형태 제공이 포함되어 있어, 분모·분자를 직접 재구성하기 어렵고 파생지표의 해석 여지가 좁습니다.</li>
+      <li><b>가장 흔한 주제입니다.</b> 관광 유입 vs 소비는 전국 모든 지자체 데이터 공모전에 매년 나옵니다. 독창성 4점은 냉정한 평가입니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">05</span><h2>최종 3안</h2></div>
+
+  <div class="card rank rank-1">
+    <div class="rank-h"><span class="rank-m">🥇 1순위 · 9.15</span><span class="dash-t">하차는 많은데 머물지 않는 역</span></div>
+    <p><b>핵심 주장:</b> 부산시가 역세권 상권 정책을 배분할 때 흔히 쓰는 기준은 &ldquo;이용객 수&rdquo;입니다. 그런데 <b>이용객이 많은 역과 사람이 실제로 머무는 역은 다릅니다.</b> 환승역·통과역은 하차량이 크지만 대부분 즉시 떠납니다. 이 프로젝트는 공개 승하차 데이터만으로 <b>역별 체류 규모와 체류 시간을 추정</b>해, 하차량 순위로 정책을 배분하면 왜 틀리는지를 수치로 보입니다.</p>
+    <h4>왜 흔한 주제와 다른가</h4>
+    <ul>
+      <li>대부분의 참가작은 승하차 데이터를 <b>합계·순위·시계열</b>로만 씁니다. 이 설계는 <b>누적 승·하차의 차이</b>라는 구조를 이용해 원본에 없는 &ldquo;체류&rdquo;라는 새 변수를 만들어냅니다.</li>
+      <li>대기행렬 이론의 <b>Little&rsquo;s Law (L = λW)</b>를 적용해 평균 체류시간을 추정합니다 — 학부 공모전에서 거의 안 나오는 접근이고, 통상적인 방법론이라 방어도 쉽습니다.</li>
+      <li>결과가 <b>4분면 정책 타이포로지</b>로 떨어져서, &ldquo;분석했더니 이렇더라&rdquo;가 아니라 &ldquo;이 역들에 이 정책을 쓰십시오&rdquo;로 끝납니다.</li>
+    </ul>
+    <h4>리스크와 실패 시나리오</h4>
+    <ul style="margin-bottom:0">
+      <li><span class="b b-bad">치명적</span> <b>환승 처리 방식.</b> 부산 도시철도의 환승이 게이트 밖으로 나가지 않는 내부 환승이라면 환승객은 승·하차에 잡히지 않고, 이 경우 지표는 오히려 깨끗해집니다. 반대로 일부 환승이 게이트를 통과한다면 해당 역의 체류 추정이 왜곡됩니다. <b>W1에 반드시 검증하십시오</b>(환승역과 비환승역의 일별 승차합계−하차합계 잔차 분포 비교로 진단 가능).</li>
+      <li><span class="b b-warn">중간</span> <b>일 마감 불일치.</b> 자정 넘어가는 통행 때문에 하루 단위로 승차합계와 하차합계가 정확히 맞지 않을 수 있습니다. 첫차 시점 체류 0 가정을 검증해야 합니다.</li>
+      <li><span class="b b-warn">중간</span> <b>철도 귀속 한계.</b> 버스·도보·자가용 유입은 안 잡힙니다. &ldquo;총 유동인구&rdquo;라고 부르면 틀리고, <b>&ldquo;철도 기인 체류&rdquo;</b>로 정확히 명명해야 합니다.</li>
+      <li><span class="b b-neu">경미</span> 인접 역의 500m 버퍼가 겹쳐 상가가 중복 계산될 수 있습니다 → 최근접 역 배정 또는 거리가중으로 처리.</li>
+    </ul>
+  </div>
+
+  <div class="card rank rank-2">
+    <div class="rank-h"><span class="rank-m">🥈 2순위 · 8.30</span><span class="dash-t">관광 부하의 생활권 전가</span></div>
+    <p><b>문제:</b> 해운대·광안리 일대는 관광 성수기에 주민 생활 인프라가 관광 수요에 잠식됩니다. 그런데 &ldquo;관광객이 많다&rdquo;는 것만으로는 정책을 못 만듭니다. 필요한 것은 <b>어느 시간대·어느 역에서 관광 통행이 주민 통행을 밀어내는가</b>입니다.</p>
+    <p><b>방법:</b> 역별 시간대 프로파일을 주중·비수기 기준으로 정규화해 <b>&ldquo;주민 기저 통행&rdquo;</b>을 추정하고, 성수기·주말의 초과분을 <b>&ldquo;관광 부하&rdquo;</b>로 분해합니다. 한국관광 데이터랩의 구·군 방문자수로 교차검증합니다.</p>
+    <p><b>정책:</b> 부하 집중 시간대·역에 대한 주민 우선 조치(생활 노선 증차, 생활 상권 보호구역, 성수기 요일별 운영 조정).</p>
+    <p style="margin-bottom:0"><b>왜 2순위인가:</b> 훌륭한 주제지만 <b>&ldquo;관광객&rdquo;과 &ldquo;주민&rdquo;을 승하차 데이터만으로 분리하는 가정</b>이 T1의 체류 추정보다 약합니다. 심사에서 &ldquo;그게 정말 관광객인가&rdquo;를 물으면 방어가 T1보다 어렵습니다. 다만 <b>부산 정책 현안 적합성은 T1보다 높을 수 있습니다.</b></p>
+  </div>
+
+  <div class="card rank rank-3">
+    <div class="rank-h"><span class="rank-m">🥉 3순위 · 8.10</span><span class="dash-t">심야 이동수요와 대중교통 공백</span></div>
+    <p><b>문제:</b> 막차 직전 시간대에 특정 역에 하차가 몰린다는 것은 <b>그 시간에 그 지역으로 가야 하는 수요가 실재</b>한다는 뜻입니다. 막차 이후 이 수요는 어디로 가는가?</p>
+    <p><b>방법:</b> 22~24시대 하차 집중도 상위 역을 추출하고, 해당 역세권의 버스 정류소 밀도·심야 운행 여부와 대조해 <b>공백 구간</b>을 특정합니다.</p>
+    <p><b>정책:</b> 심야버스 노선 신설·조정 우선순위. <b>정책 실행 가능성이 셋 중 가장 직접적</b>입니다 — &ldquo;이 구간에 심야버스를 넣으십시오&rdquo;로 끝납니다.</p>
+    <p style="margin-bottom:0"><b>왜 3순위인가:</b> <span class="b b-bad">결정적 약점</span> 버스 승하차 데이터가 <b>2023년 7월까지밖에 없습니다.</b> 심야버스 <b>실제 이용량</b>과 대조할 수 없고 정류소 위치 밀도만 쓸 수 있어, 분석 결합성이 6점으로 떨어집니다. 심사위원이 &ldquo;그래서 지금 심야버스가 실제로 얼마나 타는데요?&rdquo;라고 물으면 답할 데이터가 없습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">06</span><h2>1순위 주제 심층 설계</h2></div>
+
+  <div class="card">
+    <p class="card-t">A. 연구 제목</p>
+    <p style="margin-bottom:0"><b>&ldquo;하차는 많은데 머물지 않는 역: 부산 도시철도 역세권의 체류 전환 실패 구간 진단과 생활상권 재생 우선순위 도출&rdquo;</b></p>
+  </div>
+
+  <h3>B~K. 문제 정의와 범위</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:20%">항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="k">B. 한 문장 문제정의</td><td>부산 도시철도 역세권 상권 정책은 <b>이용객 수</b>를 기준으로 배분되지만, 이용객이 많은 역과 사람이 <b>머무는</b> 역은 일치하지 않아 정책 자원이 잘못된 곳에 배분된다.</td></tr>
+      <tr><td class="k">C. 배경</td><td>역세권 활성화·생활상권 사업은 통상 유동인구 또는 이용객 지표로 대상지를 고릅니다. 그러나 하차는 <b>도착</b>일 뿐 <b>체류</b>가 아닙니다. 환승·통과 목적 하차가 큰 역은 지표상 &lsquo;유동인구 많은 역&rsquo;으로 잡히지만 실제 지역 소비 잠재력은 낮습니다. 이 괴리를 정량화한 공개 연구는 드뭅니다.</td></tr>
+      <tr><td class="k">D. 왜 부산인가</td><td>① 부산교통공사가 <b>역×일×24시간대</b> 승하차를 월 단위로 공개하는 몇 안 되는 도시입니다(2026년 상반기까지 최신). ② 부산은 <b>산지·해안으로 생활권이 분절</b>되어 있어 역세권이 사실상 독립 생활권으로 기능합니다 — 역세권 단위 분석의 타당성이 서울보다 높습니다. ③ 원도심 공동화와 관광 편중이 동시에 존재해 &ldquo;머무는 역/떠나는 역&rdquo; 대비가 선명하게 나타날 것으로 예상됩니다.</td></tr>
+      <tr><td class="k">E. 연구 목적</td><td>공개데이터만으로 역세권별 <b>체류 규모·체류시간</b>을 추정하고, 이를 <b>상업 공급</b>과 대조해 정책 우선순위 유형을 도출한다.</td></tr>
+      <tr><td class="k">F. 주 연구질문</td><td><b>부산 도시철도 역 중, 하차량 대비 체류 전환이 유독 낮거나 높은 역은 어디이며, 그 격차는 역세권 상업 공급구조로 설명되는가?</b></td></tr>
+      <tr><td class="k">G. 하위 질문</td><td>Q1. 역별 체류전환율(DCR)과 평균 체류시간의 분포는 어떠한가?<br>Q2. 하차량 순위와 체류량 순위는 얼마나 어긋나는가(순위상관)?<br>Q3. 체류는 역세권 상업 공급밀도·업종 다양성으로 얼마나 설명되는가?<br>Q4. 회귀 잔차가 큰 역 — 즉 &ldquo;설명되지 않는 저체류/고체류&rdquo; 역 — 은 어디인가?<br>Q5. 체류 패턴은 주중/주말·시간대별로 어떤 유형으로 군집화되는가?</td></tr>
+      <tr><td class="k">H. 가설</td><td><b>H1</b> DCR은 역세권 상업 공급밀도와 양(+)의 상관을 갖는다.<br><b>H2</b> <b>환승역은 하차량이 크지만 DCR은 유의하게 낮다</b> — 하차량 기반 정책 배분은 체계적으로 편향된다. <span class="b b-acc">핵심 메시지</span><br><b>H3</b> 관광 특화 역은 주말 DCR이 주중 대비 유의하게 높다.<br><b>H4</b> 업종 다양성(엔트로피)이 낮은 역세권일수록 요일·계절 수요 변동성(CV)이 크다.</td></tr>
+      <tr><td class="k">I. 분석 단위</td><td><b>역 × 일자</b> (집계 시 역 단위). 상권 지표는 역 단위 정적 속성.</td></tr>
+      <tr><td class="k">J. 공간 범위</td><td>부산 도시철도 전 역 (역사 건축현황 기준 <b>114개 역사</b>). 역세권 = <b>반경 500m</b> (민감도 분석으로 300m·800m 병행)</td></tr>
+      <tr><td class="k">K. 시간 범위</td><td><b>주 분석: 2026년 1~6월</b> (최신 공개분, 단일 파일로 완결). <b>보조: 2024~2025년</b>을 추가해 연도 간 안정성 확인. 상가정보는 <b>20260630</b> 스냅샷.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>P. 핵심 KPI 정의 — 이 프로젝트의 심장</h3>
+  <p>원본 데이터에는 &lsquo;체류&rsquo;라는 변수가 없습니다. 만들어냅니다.</p>
+
+  <div class="fx">
+<span class="c">── 1. 철도기인 순체류인구 (Net Rail-attributed Presence)</span>
+NRP(s, d, h) = Σ<sub>t≤h</sub> 하차(s,d,t) − Σ<sub>t≤h</sub> 승차(s,d,t)
+
+<span class="c">   역 s에서 d일 h시까지 "철도로 들어왔지만 아직 철도로 나가지 않은" 사람 수.
+   → SQL 윈도우 함수의 누적합 그 자체입니다.</span>
+
+<span class="c">── 2. 체류전환율 (Dwell Conversion Rate)</span>
+DCR(s, d) = max<sub>h</sub> NRP(s,d,h) / 일일 총하차량(s,d)
+
+<span class="c">   유입 대비 동시 체류 정점의 비율. 낮으면 "왔다가 바로 떠나는 역".</span>
+
+<span class="c">── 3. 평균 체류시간 프록시 (Little's Law: L = λW → W = L/λ)</span>
+W(s, d) = Σ<sub>h</sub> NRP(s,d,h) / 일일 총하차량(s,d)     <span class="c">[단위: 시간]</span>
+
+<span class="c">   NRP 곡선 아래 면적 ÷ 유입량 = 평균 체류시간.
+   대기행렬 이론의 표준 결과라 방법론 방어가 쉽습니다.</span>
+
+<span class="c">── 4. 역세권 상업 공급 (상가정보 500m 공간조인)</span>
+공급밀도(s)   = 상가업소 수 / (π × 0.5²) km²
+업종다양성(s) = −Σ p<sub>i</sub> ln p<sub>i</sub>   <span class="c">(업종중분류 75개 기준 Shannon 엔트로피)</span>
+음식점비중(s) = 음식 업종 수 / 전체 상가 수
+
+<span class="c">── 5. 정합 지수 (4분면 배정의 기준)</span>
+Fit(s) = z(DCR<sub>s</sub>) − z(공급밀도<sub>s</sub>)
+  </div>
+
+  <h3>4분면 정책 타이포로지</h3>
+  <div class="quad">
+    <div class="qc"><div class="qc-l">Q1 · 고체류 · 고공급</div><div class="qc-t">성숙 상권</div><div class="qc-d">수요와 공급이 맞물린 정상 구간. <b>정책 개입 불필요</b> — 현행 유지·모니터링.</div></div>
+    <div class="qc hot"><div class="qc-l">Q2 · 고체류 · 저공급</div><div class="qc-t">공급 부족 — 기회 구간</div><div class="qc-d">사람은 머무는데 살 곳이 없음. <b>창업·입점 지원, 임대료 매칭, 업종 유치 최우선 대상.</b> 투입 대비 효과가 가장 큼.</div></div>
+    <div class="qc hot"><div class="qc-l">Q3 · 저체류 · 고공급</div><div class="qc-t">공급 과잉 — 공실 위험</div><div class="qc-d">점포는 많은데 머무는 사람이 없음. <b>업종 전환 컨설팅, 체류 유발 시설(공공라운지·문화공간) 투입.</b> 신규 입점 지원은 오히려 역효과.</div></div>
+    <div class="qc"><div class="qc-l">Q4 · 저체류 · 저공급</div><div class="qc-t">통과형 역세권</div><div class="qc-d">교통 결절 기능 중심. <b>상권 정책 대상에서 제외하고 환승 편의에 집중</b>하는 것이 옳은 판단.</div></div>
+  </div>
+  <p style="font-size:13.5px">이 4분면이 이 프로젝트의 <b>정책 산출물</b>입니다. 심사위원에게 &ldquo;114개 역을 4개 유형으로 나눴고, 유형마다 써야 할 정책이 다르며, 특히 <b>Q3에 신규 창업지원을 넣으면 실패합니다</b>&rdquo;라고 말할 수 있으면 이깁니다.</p>
+
+  <h3>X. 한계 — 먼저 말해야 이깁니다</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:26%">한계</th><th>내용과 대응</th></tr></thead>
+    <tbody>
+      <tr><td class="k">철도 귀속 한계</td><td>버스·도보·자가용 유입은 포착되지 않습니다. 지표명을 반드시 <b>&ldquo;철도 기인 체류&rdquo;</b>로 쓰고 &ldquo;유동인구&rdquo;라 부르지 마십시오. 이 명명 하나로 방법론 신뢰도가 갈립니다.</td></tr>
+      <tr><td class="k">환승 처리</td><td>게이트 통과 여부에 따라 환승역 추정이 왜곡될 수 있음. <b>W1 검증 필수.</b> 왜곡이 확인되면 환승역을 별도 그룹으로 분리해 보고.</td></tr>
+      <tr><td class="k">소비는 프록시</td><td>상가정보는 <b>&lsquo;영업 중&rsquo; 점포 스냅샷이지 매출이 아닙니다.</b> &ldquo;소비&rdquo;가 아니라 <b>&ldquo;상업 공급&rdquo;</b>이라고 정확히 부르십시오. 본선 진출 시 오픈랩 카드데이터로 실측 대체를 제안.</td></tr>
+      <tr><td class="k">생태학적 오류</td><td>역세권 집계 결과로 <b>개인 행동을 추론하지 마십시오.</b> &ldquo;이 역 이용자는 소비성향이 낮다&rdquo;는 금지 표현. &ldquo;이 역세권은 체류 전환이 낮다&rdquo;가 허용 표현.</td></tr>
+      <tr><td class="k">내생성</td><td>상권이 있어서 사람이 머무는지, 사람이 머물러서 상권이 생겼는지 <b>인과 방향을 단정할 수 없습니다.</b> 회귀는 <b>설명·탐색</b>으로 제시하고 &ldquo;영향을 미친다&rdquo; 대신 <b>&ldquo;연관된다&rdquo;</b>로 서술.</td></tr>
+      <tr><td class="k">버퍼 중첩</td><td>인접 역 500m 버퍼가 겹쳐 상가 이중계산 발생 → 최근접 역 배정 또는 거리역가중.</td></tr>
+      <tr><td class="k">개인정보</td><td>사용 데이터는 <b>전부 집계 통계</b>이며 개인 식별 정보가 없습니다. 이 점을 보고서에 명시하면 오히려 가점 요인.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Y. 향후 개선</h4>
+  <p style="margin-bottom:0">① 오픈랩 카드·통신 데이터로 상업 공급 프록시를 <b>실측 매출·유동인구로 대체</b> ② 버스 승하차 최신화 시 <b>다중수단 통합 체류 추정</b>으로 확장 ③ 신규 역 개통 전후 <b>이중차분(DID)</b>으로 인과 추정 ④ 체류전환율의 시계열 예측으로 <b>상권 쇠퇴 조기경보</b> 전환</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">07</span><h2>데이터 통합 설계</h2></div>
+
+  <h3>스키마 — 검증된 변수만 사용</h3>
+  <pre><code>dim_station                    <span style="color:var(--ink-3)">-- 출처: 도시철도역사정보 + 역사 건축현황</span>
+  sta_cd          PK            <span style="color:var(--ink-3)">역번호</span>
+  sta_nm                        <span style="color:var(--ink-3)">역명</span>
+  line_no, line_nm              <span style="color:var(--ink-3)">노선</span>
+  is_transfer     BOOL          <span style="color:var(--ink-3)">환승역 구분</span>
+  lat, lon        NUMERIC       <span style="color:var(--ink-3)">위도·경도</span>
+  station_area, floors, depth_m <span style="color:var(--ink-3)">역사면적·층수·지하심도</span>
+  built_year
+
+fact_flow_raw                  <span style="color:var(--ink-3)">-- 출처: 시간대별 승하차인원 (wide)</span>
+  sta_cd, sta_nm, ymd, dow, gubn, sum, t_0102 … t_2401
+
+fact_flow_long                 <span style="color:var(--ink-3)">-- unpivot 결과</span>
+  sta_cd, ymd, dow, hour, boardings, alightings      <span style="color:var(--ink-3)">PK(sta_cd,ymd,hour)</span>
+
+agg_station_hour               <span style="color:var(--ink-3)">-- 윈도우 함수 산출</span>
+  sta_cd, ymd, hour, cum_alight, cum_board, nrp
+
+agg_station_day                <span style="color:var(--ink-3)">-- 일 단위 KPI</span>
+  sta_cd, ymd, dow, is_weekend, total_alight, total_board,
+  nrp_peak, nrp_peak_hour, dcr, dwell_hours
+
+dim_store                      <span style="color:var(--ink-3)">-- 출처: 상가(상권)정보 20260630, 부산만 필터</span>
+  store_id PK, store_nm, cat_l, cat_m, cat_s, ksic, addr_jibun, addr_road, lat, lon
+
+bridge_station_store           <span style="color:var(--ink-3)">-- 공간조인 결과</span>
+  sta_cd, store_id, dist_m, is_nearest_station
+
+dim_station_commerce           <span style="color:var(--ink-3)">-- 역 단위 상권 속성</span>
+  sta_cd PK, store_cnt, density_km2, entropy_m, food_share, retail_share, top_cat_m
+
+fact_gugun_tourism             <span style="color:var(--ink-3)">-- 출처: 한국관광 데이터랩 (보조·교차검증용)</span>
+  gugun_cd, ym, visitors, tourism_spend, nav_search</code></pre>
+
+  <h3>조인 전략과 함정</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:20%">조인</th><th style="width:16%">키</th><th>위험과 처리</th></tr></thead>
+    <tbody>
+      <tr><td class="k">fact_flow ↔ dim_station</td><td class="k"><code>sta_cd</code></td><td><span class="b b-warn">주의</span> <b>절대 역명으로 조인하지 마십시오.</b> 두 데이터셋의 역명 표기(부기역명·괄호·공백)가 다를 가능성이 높습니다. <b>반드시 역번호</b>로 조인하고, 조인 전 양쪽 <code>sta_cd</code> 집합의 차집합을 출력해 미매칭 역을 확인하십시오.</td></tr>
+      <tr><td class="k">dim_store ↔ dim_station</td><td class="k">공간 (위·경도)</td><td>좌표계 확인 필수(WGS84 가정 → 실제 값 범위로 검증: 부산은 대략 위도 35.0~35.4, 경도 128.8~129.3). 검증 후 <code>GeoPandas</code>로 UTM-K(EPSG:5179) 투영 후 500m 버퍼. <b>중첩 처리</b>: <code>is_nearest_station</code> 플래그로 주 배정, 민감도 분석은 중복 허용 버전과 비교.</td></tr>
+      <tr><td class="k">wide → long 변환</td><td class="k">t_0102 … t_2401</td><td>24개 시간대 컬럼을 unpivot. <b><code>t_2401</code>(24~01시)의 귀속일 처리</b>를 명시적으로 결정하고 문서화하십시오 — 이것이 NRP 일 마감 정합성에 직결됩니다.</td></tr>
+      <tr><td class="k">역 ↔ 구·군 관광지표</td><td class="k">역 소재 구·군</td><td><span class="b b-bad">위험</span> <b>공간 단위 불일치(역세권 500m ↔ 구·군).</b> 구·군 지표를 역 수준 회귀의 설명변수로 넣으면 생태학적 오류입니다. <b>교차검증·정성 해석에만</b> 쓰고 모형에는 넣지 마십시오.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>결측·정규화</h4>
+  <ul style="margin-bottom:0">
+    <li><b>결측</b>: 역 미운영일·데이터 누락일은 <b>보간하지 말고 제외</b>하고 제외 건수를 보고서에 명시. 시계열 보간은 NRP 누적합을 오염시킵니다.</li>
+    <li><b>이상치</b>: 공휴일·행사일(불꽃축제 등)은 별도 플래그. 제거가 아니라 <b>플래그 후 별도 분석</b>이 훨씬 흥미로운 결과를 냅니다.</li>
+    <li><b>정규화</b>: DCR·체류시간은 이미 비율/시간 단위라 스케일 문제가 없습니다. 회귀·군집 투입 시에만 z-표준화. 공급밀도는 <b>로그 변환</b>(우측 꼬리가 깁니다).</li>
+  </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-num">08</span><h2>분석 파이프라인과 도구 배분</h2></div>
+
+  <p class="lead">원칙: <b>머신러닝을 억지로 넣지 않습니다.</b> 이 프로젝트에서 ML은 군집화 한 곳에만 쓰고, 핵심 결론은 <b>기술통계·순위상관·회귀 잔차분석</b>으로 냅니다. 해석 가능성이 곧 설득력입니다.</p>
+
+  <div class="pipe">
+    <div class="step"><div class="step-n">01 · PY</div><div class="step-b"><div class="step-t">데이터 검증</div><div class="step-d">행 수·역 수·기간 연속성·중복 확인. <b>승차합계와 하차합계의 일별 차이</b>를 먼저 보십시오 — 여기서 환승 처리 방식이 드러납니다. 좌표 범위 검증(부산 경계 밖 좌표 제거).</div><div class="step-o">→ data_quality_report.md · pandas, numpy</div></div></div>
+    <div class="step"><div class="step-n">02 · PY</div><div class="step-b"><div class="step-t">정제 및 wide→long</div><div class="step-d">24개 시간대 컬럼 unpivot, <code>gubn</code>을 boardings/alightings 컬럼으로 pivot. 역명 정규화(공백·괄호·부기역명 제거)는 <b>검증용으로만</b>, 조인은 역번호로.</div><div class="step-o">→ fact_flow_long.parquet · pandas melt/pivot</div></div></div>
+    <div class="step"><div class="step-n">03 · SQL</div><div class="step-b"><div class="step-t">PostgreSQL 적재 및 KPI 산출 <span class="b b-acc">포트폴리오 핵심</span></div><div class="step-d">여기가 SQL 역량을 보여줄 자리입니다. <b>누적합은 윈도우 함수</b>로, KPI는 <b>CTE 체인</b>으로, 순위 비교는 <b>RANK() OVER</b>로 작성하십시오. Python <code>groupby().cumsum()</code>으로 처리하면 훨씬 쉽지만, <b>포트폴리오 가치를 버리는 선택</b>입니다.</div><div class="step-o">→ agg_station_hour, agg_station_day · PostgreSQL</div></div></div>
+    <div class="step"><div class="step-n">04 · PY</div><div class="step-b"><div class="step-t">공간 조인</div><div class="step-d">상가정보 전국 파일에서 부산 필터 → EPSG:5179 투영 → 역별 500m 버퍼 → sjoin. 최근접 역 배정. 300m·800m 버전도 함께 생성(민감도).</div><div class="step-o">→ bridge_station_store, dim_station_commerce · GeoPandas, Shapely</div></div></div>
+    <div class="step"><div class="step-n">05 · PY</div><div class="step-b"><div class="step-t">EDA</div><div class="step-d">DCR·체류시간 분포, 노선별·요일별 차이, NRP 일중 곡선 형태 유형 관찰, 하차량 vs 체류량 산점도. <b>여기서 "하차 1위 역이 체류 순위 몇 위인가"를 찾으십시오</b> — 그 한 문장이 발표 첫 슬라이드입니다.</div><div class="step-o">→ eda.ipynb + 그림 10~15장 · matplotlib, seaborn</div></div></div>
+    <div class="step"><div class="step-n">06 · PY</div><div class="step-b"><div class="step-t">기술통계 및 순위상관 <span class="b b-acc">핵심 결론</span></div><div class="step-d">하차량 순위와 체류량 순위의 <b>Spearman 상관</b>. 환승역 vs 비환승역 DCR <b>Mann-Whitney U 검정</b>(정규성 가정 없이). 주중 vs 주말 <b>Wilcoxon 부호순위</b>. <b>ML 없이 H2를 여기서 증명합니다.</b></div><div class="step-o">→ 검정 결과표 · scipy.stats</div></div></div>
+    <div class="step"><div class="step-n">07 · PY</div><div class="step-b"><div class="step-t">회귀와 잔차 진단</div><div class="step-d"><code>DCR ~ log(공급밀도) + 업종다양성 + 음식점비중 + is_transfer + 노선더미</code> OLS. 목적은 예측이 아니라 <b>잔차 큰 역 특정</b>입니다. VIF로 다중공선성, 잔차 지도로 공간 자기상관 육안 확인.</div><div class="step-o">→ 회귀표 + 잔차 상·하위 10개 역 · statsmodels</div></div></div>
+    <div class="step"><div class="step-n">08 · PY</div><div class="step-b"><div class="step-t">군집화 — 유일한 ML</div><div class="step-d">역별 24시간 NRP 정규화 프로파일로 KMeans. <b>k는 실루엣 점수로 선택하되 최종 판단은 해석 가능성</b>(출근형/관광형/야간형/통과형 등 이름을 붙일 수 있는가). 이름이 안 붙으면 k를 바꾸십시오.</div><div class="step-o">→ 역 유형 라벨 + 프로파일 그래프 · scikit-learn</div></div></div>
+    <div class="step"><div class="step-n">09 · PY</div><div class="step-b"><div class="step-t">4분면 배정 및 우선순위 산출</div><div class="step-d">z(DCR) × z(공급밀도) 4분면 배정. Q2·Q3 역에 대해 <b>정책 우선순위 점수</b> 산출(잔차 크기 × 하차 규모). 상위 10개 역 리스트가 최종 정책 산출물.</div><div class="step-o">→ station_priority.csv (대시보드 입력)</div></div></div>
+    <div class="step"><div class="step-n">10 · BI</div><div class="step-b"><div class="step-t">대시보드 및 보고서</div><div class="step-d">Power BI 6페이지(12장 참조). 지도·KPI 카드·시간대 히트맵·4분면 산점도.</div><div class="step-o">→ .pbix + 보고서 PDF + 발표자료</div></div></div>
+  </div>
+
+  <h3>SQL / Python / BI 역할 분담</h3>
+  <div class="grid3">
+    <div class="card">
+      <p class="card-t">SQL (PostgreSQL)</p>
+      <p style="font-size:13.5px;margin-bottom:0">데이터 적재 · long 테이블 구성 · <b>누적합 윈도우 함수</b> · CTE 기반 KPI 파이프라인 · 역별 랭킹 · 집계 뷰<br><br><span class="b b-acc">JOIN · CTE · GROUP BY · Window Function · KPI</span> 요구하신 5개가 전부 자연스럽게 들어갑니다.</p>
+    </div>
+    <div class="card">
+      <p class="card-t">Python</p>
+      <p style="font-size:13.5px;margin-bottom:0">wide→long 전처리 · <b>공간조인(GeoPandas)</b> · 엔트로피 계산 · 통계 검정 · OLS 회귀와 잔차 진단 · KMeans 군집 · 탐색용 시각화</p>
+    </div>
+    <div class="card">
+      <p class="card-t">Power BI</p>
+      <p style="font-size:13.5px;margin-bottom:0">최종 임원 대시보드 전용. <b>분석 로직을 BI에 넣지 마십시오</b> — 재현성이 죽습니다. BI는 <b>완성된 결과 테이블만</b> 읽고 표현합니다.</p>
+    </div>
+  </div>
+
+  <h4>SQL 핵심 쿼리 골격</h4>
+  <pre><code><span style="color:var(--ink-3)">-- NRP 누적합 → 일별 KPI. 윈도우 함수 + CTE 체인의 교과서적 사용례</span>
+WITH hourly AS (
+    SELECT sta_cd, ymd, dow, hour,
+           SUM(boardings)  AS board,
+           SUM(alightings) AS alight
+    FROM   fact_flow_long
+    GROUP  BY sta_cd, ymd, dow, hour
+),
+cumulative AS (
+    SELECT sta_cd, ymd, dow, hour, board, alight,
+           SUM(alight) OVER w AS cum_alight,
+           SUM(board)  OVER w AS cum_board,
+           SUM(alight) OVER w - SUM(board) OVER w AS nrp
+    FROM   hourly
+    WINDOW w AS (PARTITION BY sta_cd, ymd ORDER BY hour
+                 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+),
+daily AS (
+    SELECT sta_cd, ymd, dow,
+           SUM(alight)                           AS total_alight,
+           MAX(nrp)                              AS nrp_peak,
+           SUM(nrp)::NUMERIC / NULLIF(SUM(alight),0) AS dwell_hours,
+           MAX(nrp)::NUMERIC / NULLIF(SUM(alight),0) AS dcr
+    FROM   cumulative
+    GROUP  BY sta_cd, ymd, dow
+)
+SELECT d.sta_cd, s.sta_nm, s.is_transfer,
+       ROUND(AVG(d.dcr), 4)         AS avg_dcr,
+       ROUND(AVG(d.dwell_hours), 3) AS avg_dwell_h,
+       ROUND(AVG(d.total_alight))   AS avg_alight,
+       RANK() OVER (ORDER BY AVG(d.total_alight) DESC) AS rank_by_volume,
+       RANK() OVER (ORDER BY AVG(d.nrp_peak)     DESC) AS rank_by_dwell
+FROM   daily d
+JOIN   dim_station s USING (sta_cd)
+GROUP  BY d.sta_cd, s.sta_nm, s.is_transfer
+ORDER  BY rank_by_volume;</code></pre>
+  <p style="font-size:13.5px;margin-bottom:0">마지막 두 <code>RANK()</code> 컬럼의 차이가 <b>이 프로젝트 전체의 핵심 발견</b>입니다. 이 쿼리 하나가 면접에서 &ldquo;윈도우 함수 써보셨어요?&rdquo;에 대한 완벽한 답이 됩니다.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-num">09</span><h2>대시보드 설계</h2></div>
+
+  <p class="lead">차트 모음이 아니라 <b>하나의 논증</b>이어야 합니다. 6페이지가 &ldquo;문제 → 어디 → 왜 → 무엇을&rdquo; 순서로 흐릅니다.</p>
+
+  <div class="dash">
+    <div class="dash-h"><span class="dash-n">PAGE 1</span><span class="dash-t">Executive Summary</span></div>
+    <div class="dash-b">
+      <p><b>KPI 카드 5개</b> — 분석 역 수(114) / 평균 체류전환율 / 평균 체류시간(h) / <b>하차량 순위와 체류 순위의 Spearman 상관</b> / 정책 우선 대상 역 수</p>
+      <p><b>차트</b> — 부산 지도에 역별 4분면 유형 색상 표시(작은 개요 지도) · 하차량 상위 10역의 체류 순위를 나란히 보여주는 <b>덤벨 차트</b></p>
+      <p><b>필터</b> — 기간, 주중/주말, 노선</p>
+      <div class="dash-msg"><b>메시지:</b> 이용객이 가장 많은 역이 사람이 가장 머무는 역이 아닙니다. 순위 상관은 ○○에 불과합니다.</div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-h"><span class="dash-n">PAGE 2</span><span class="dash-t">Problem Discovery — 체류라는 숨은 변수</span></div>
+    <div class="dash-b">
+      <p><b>차트</b> — 대표 역 3~4개의 <b>NRP 일중 곡선</b>(시간축 영역 차트, 정점 강조) · DCR 히스토그램(분포와 꼬리) · 승하차 누적 곡선 오버레이로 <b>NRP가 어떻게 만들어지는지 직접 보여주는 설명용 차트</b></p>
+      <p><b>필터</b> — 역 선택, 요일</p>
+      <div class="dash-msg"><b>메시지:</b> 같은 하차량이어도 곡선 모양이 완전히 다릅니다. 이 모양의 차이가 정책의 차이입니다.</div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-h"><span class="dash-n">PAGE 3</span><span class="dash-t">Geographic Analysis — 어디가 문제인가</span></div>
+    <div class="dash-b">
+      <p><b>주 시각화</b> — 역 위치 <b>버블맵</b>: 버블 크기 = 하차량, <b>색상 = 체류전환율</b>(발산형 배색). 큰데 색이 나쁜 버블이 곧 문제 역입니다. 500m 버퍼를 반투명 원으로 표시.</p>
+      <p><b>보조</b> — 구·군별 평균 DCR 단계구분도 · 노선별 박스플롯</p>
+      <p><b>필터</b> — 노선, 구·군, 환승역 여부, 4분면 유형</p>
+      <div class="dash-msg"><b>메시지:</b> 체류 실패는 무작위가 아니라 <b>공간적으로 뭉쳐 있습니다.</b></div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-h"><span class="dash-n">PAGE 4</span><span class="dash-t">Behavior — 언제 머무는가</span></div>
+    <div class="dash-b">
+      <p><b>주 시각화</b> — <b>역 × 시간대 히트맵</b>(NRP 정규화, 역은 군집 순으로 정렬). 이 한 장이 대시보드에서 가장 강한 그림입니다.</p>
+      <p><b>보조</b> — 주중/주말 DCR 대비 슬로프 차트 · 월별 추세선</p>
+      <p><b>필터</b> — 역 유형, 월</p>
+      <div class="dash-msg"><b>메시지:</b> 체류 패턴은 출근형·관광형·야간형·통과형으로 뚜렷이 갈립니다.</div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-h"><span class="dash-n">PAGE 5</span><span class="dash-t">Segmentation &amp; Model — 왜 그런가</span></div>
+    <div class="dash-b">
+      <p><b>주 시각화</b> — <b>4분면 산점도</b>: x = 상업 공급밀도(log), y = 체류전환율, 점 크기 = 하차량, 사분면 배경 음영, <b>회귀선과 잔차 큰 역 라벨 표시</b></p>
+      <p><b>보조</b> — 회귀 계수 표(신뢰구간 포함) · 군집별 프로파일 소형 다중 차트</p>
+      <p><b>필터</b> — 유형, 잔차 방향(과소/과대)</p>
+      <div class="dash-msg"><b>메시지:</b> 체류의 상당 부분은 상업 공급으로 설명되지만, <b>설명되지 않는 역들이 정책 기회</b>입니다.</div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-h"><span class="dash-n">PAGE 6</span><span class="dash-t">Policy Recommendation — 무엇을 할 것인가</span></div>
+    <div class="dash-b">
+      <p><b>주 시각화</b> — <b>정책 우선순위 표</b>: 역명 / 유형 / DCR / 공급밀도 / 하차량 / 권고 정책 / 우선순위 점수. 유형별 색상 칩으로 상태를 형태로 부호화.</p>
+      <p><b>보조</b> — 유형별 권고 정책 카드 4장 · 개입 시 기대효과 시나리오(보수적 가정 명시)</p>
+      <p><b>필터</b> — 구·군(담당 부서 단위로 필터되어야 실무에서 쓰입니다)</p>
+      <div class="dash-msg"><b>메시지:</b> Q2 역 ○개에는 입점 지원을, Q3 역 ○개에는 업종 전환을. <b>같은 예산으로 다른 결과가 납니다.</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-num">10</span><h2>공식 서식 대응 — 10페이지 배분</h2></div>
+
+  <p class="lead">출처: <b>2026년 Big Data 활용 대회 작성 서식</b> (2026.6, 4쪽). 우리는 <b>붙임2 &ldquo;빅데이터 분석 및 시각화&rdquo; 부문</b>으로 갑니다. 아래는 서식의 필수 목차에 T1 내용을 그대로 끼워 넣은 배분표입니다.</p>
+
+  <div class="tw">
+  <table>
+    <caption>표지 제외 10페이지 이하 준수. 목차 변경 가능하지만 <b>서식 순서를 지키는 편이 심사에 유리</b>합니다.</caption>
+    <thead><tr><th style="width:6%">P</th><th style="width:20%">서식 항목</th><th>T1 주제로 채울 내용</th></tr></thead>
+    <tbody>
+      <tr><td class="k">표지</td><td class="k">제목 / 접수번호</td><td>제목: <b>&ldquo;하차는 많은데 머물지 않는 역 — 부산 도시철도 역세권 체류 전환 진단과 생활상권 재생 우선순위&rdquo;</b> · 접수번호는 <b>작성하지 않음</b></td></tr>
+
+      <tr><td class="k num">1</td><td class="k">1. 분석개요<br>▢ 문제 정의<br>(배경 / 필요성)</td><td><b>배경</b>: 역세권 상권 정책은 이용객 수로 배분되는데, 하차는 &lsquo;도착&rsquo;이지 &lsquo;체류&rsquo;가 아니다.<br><b>필요성</b>: 환승·통과 목적 하차가 큰 역이 &lsquo;유동인구 많은 역&rsquo;으로 잡혀 예산이 잘못 배분된다. 이 괴리를 <b>공개데이터만으로</b> 정량화한 사례가 없다.<br><span class="b b-warn">주의</span> 여기서 <b>&ldquo;왜 부산인가&rdquo;</b>를 반드시 쓰십시오 — 부산은 산지·해안으로 생활권이 분절되어 역세권이 독립 생활권으로 기능한다는 논거.</td></tr>
+
+      <tr><td class="k num">2</td><td class="k">▢ 분석 요약<br>(활용데이터 / 분석도구 /<br>분석기법 / 추진과정)<br>▢ 분석결과<br>▢ 활용방안·기대효과</td><td><b>1페이지 요약</b>입니다. 심사위원이 여기만 읽고 판단할 수 있어야 합니다.<br>활용데이터 6종 / 도구: Python·PostgreSQL·Power BI / 기법: 누적합 기반 체류 추정, Little&rsquo;s Law, 공간조인, 순위상관·비모수검정, OLS 잔차진단, KMeans / 추진과정 4단계.<br><b>핵심 문장 한 줄을 굵게</b>: &ldquo;하차 1위 ○○역의 체류 순위는 ○위였다.&rdquo;</td></tr>
+
+      <tr><td class="k num">3</td><td class="k">2. 분석방법<br>▢ 활용데이터 (표)</td><td>서식이 요구하는 표 형식 그대로: <b>데이터명 / 형식 / 대상기간 / 출처 / 비고</b>. 2장의 검증표를 그대로 옮기면 됩니다.<br><span class="b b-acc">가점</span> Big-데이터웨이브 데이터 1종을 <b>반드시 이 표에 넣으십시오</b>. 오픈랩 방문 시 동백전도 추가.</td></tr>
+
+      <tr><td class="k num">4</td><td class="k">▢ 분석방법<br>· 분석도구<br>· <b>전처리 및 검증 여부</b><br>· 분석기법·절차<br>· <b>분석결과 검증방법</b><br>· 시각화 방법</td><td>서식이 <b>&ldquo;검증&rdquo;을 두 번 요구</b>합니다. 이건 우연이 아니라 배점 신호로 읽으십시오.<br><b>전처리 검증</b>: 역번호 조인 차집합 확인, 좌표 범위 검증, <b>환승 처리 방식 검증</b>, 결측일 제외 건수 명시.<br><b>결과 검증</b>: ① 버퍼 반경 민감도(300/500/800m) ② 연도 간 안정성(2024·2025 재현) ③ 비모수 검정 병행 ④ <b>동백전 결제 데이터로 외부 검증</b>(오픈랩 방문 시).<br><b>이 절이 이 보고서의 승부처입니다.</b></td></tr>
+
+      <tr><td class="k num">5-7</td><td class="k">3. 분석결과<br>· 결과·인사이트<br>· 시각화 결과<br>· 검증 결과<br>· <b>한계 및 보완점</b></td><td><b>3페이지 = 가장 큰 비중.</b> 그림 위주로 채우십시오.<br>p5 하차 vs 체류 순위 어긋남(덤벨/산점도) + Spearman·Mann-Whitney 결과<br>p6 역별 버블맵 + 역×시간대 히트맵<br>p7 4분면 산점도 + 잔차 상·하위 역 + <b>한계</b><br><span class="b b-acc">여기서 점수를 법니다</span> 서식이 &ldquo;한계 및 보완점&rdquo;을 <b>명시적으로 요구</b>합니다. 철도귀속 한계·소비 프록시·내생성·생태학적 오류를 <b>먼저 정직하게</b> 쓰면 감점이 아니라 가점입니다.</td></tr>
+
+      <tr><td class="k num">8</td><td class="k">4. 활용방안<br>▢ 적용부문<br>▢ 정책 활용 방안</td><td>4분면 유형별 정책 매핑 표 + <b>대상 역 명단</b>.<br>적용부문: 생활상권 활성화 사업 대상지 선정 / 역세권 활성화 계획 / 소상공인 창업 지원 배분.<br><span class="b b-warn">주의</span> 제언마다 <b>역 이름과 선정 수치 근거</b>를 붙이십시오. 이게 없으면 &ldquo;홍보 강화&rdquo; 수준으로 읽힙니다.</td></tr>
+
+      <tr><td class="k num">9</td><td class="k">5. 기대효과<br>▢ 정량적<br>▢ 정성적</td><td><b>정량적</b>: Q3 역에 잘못 투입될 창업지원 예산 규모 추정, 우선순위 재배분 시 대상 역 수 변화 — <b>가정을 반드시 명시</b>하고 보수적으로 잡으십시오. 근거 없는 &ldquo;○○억 절감&rdquo;은 역효과입니다.<br><b>정성적</b>: 이용객 수 중심 의사결정에서 체류 기반 의사결정으로 전환, 타 노선·타 도시 이식 가능성.</td></tr>
+
+      <tr><td class="k num">10</td><td class="k">6. 기타 (참고문헌)<br>+ 붙임4 가점표</td><td>Little&rsquo;s Law 출처, 데이터 출처 URL 전체, 참고한 부산시 정책자료.<br><b>붙임4</b>: 오픈랩 방문일시·방문자·사용데이터 / Big-데이터웨이브 데이터명 + <b>브라이텍스 사용결과 캡처</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--warn)">
+    <p class="card-t">서식에서 읽어낸 신호 3가지</p>
+    <ul style="margin-bottom:0">
+      <li><b>&ldquo;검증&rdquo;이 3번 등장합니다</b> — 전처리 검증 여부, 분석결과 검증방법, 검증 수행 시 결과. 대부분의 참가작이 검증 없이 결과만 제시합니다. <b>민감도 분석과 재현 검증만 제대로 해도 상위권입니다.</b></li>
+      <li><b>&ldquo;자료분석의 차별성&rdquo;이 명시되어 있습니다</b> — 분석방법 항목에 괄호로 붙어 있습니다. NRP라는 파생지표 설계가 정확히 이 칸을 채웁니다.</li>
+      <li><b>&ldquo;한계 및 보완점&rdquo;이 필수 항목입니다</b> — 숨기면 오히려 누락 감점입니다. 10장에서 말한 &ldquo;먼저 밝히기&rdquo; 전략이 서식에 의해 강제됩니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="card-t">별도 제출물</p>
+    <p style="margin-bottom:0">서식에 &ldquo;<b>추가 엑셀, 한글 데이터 관련 파일 제출 필요</b>&rdquo;라고 되어 있습니다. 즉 보고서 외에 <b>데이터 파일을 함께 내야 합니다.</b> 준비물: ① 역별 KPI 결과 테이블(<code>station_kpi.xlsx</code>) ② 정책 우선순위 표(<code>station_priority.xlsx</code>) ③ 분석 코드(GitHub 링크 또는 압축). 구체적 규격은 확인되지 않았으니 전화 시 함께 물으십시오.</p>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <div class="sec-head"><span class="sec-num">11</span><h2>대회 전략 — 검증된 것과 추론</h2></div>
+
+  <div class="card" style="border-left:4px solid var(--bad)">
+    <p class="card-t">검증된 평가 관련 사실</p>
+    <p><b>배점표는 여전히 확인되지 않았습니다.</b> 다만 공식 서식에서 <b>간접 신호</b>는 확보했습니다.</p>
+    <ul style="margin-bottom:0">
+      <li>평가 구조: <b>서류평가(~9/18 접수, 9/23 발표) → 본선 발표평가(10/29, 14개 팀)</b> <span class="b b-ok">✅</span></li>
+      <li><b>가점 항목 2개 확정</b>: 데이터 오픈랩 방문 / Big-데이터웨이브 사용(브라이텍스 캡처). <b>배점 크기는 미확인</b> <span class="b b-ok">✅</span></li>
+      <li>서식이 &ldquo;검증&rdquo;을 3회, &ldquo;자료분석의 차별성&rdquo;을 1회, &ldquo;한계 및 보완점&rdquo;을 1회 명시 → <b>배점 항목일 가능성이 높은 키워드</b> <span class="b b-warn">추론</span></li>
+    </ul>
+    <p style="margin-top:12px;margin-bottom:0">아래 표는 여전히 <b>전략적 추론</b>이며, 전화 문의로 대체하십시오.</p>
+  </div>
+
+  <h3>전략적 추론 — 근거를 함께 씁니다</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:30%">추론</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td class="k">서류평가는 <b>완성된 분석</b>보다 <b>실행 가능한 기획</b>을 본다</td><td>일정 구조상 &ldquo;데이터 분석 및 발표 준비&rdquo; 기간이 <b>서류평가 이후</b>(9/23~10/29)에 배치되어 있습니다. 즉 주최 측은 서류 단계에서 분석이 끝나 있으리라 기대하지 않습니다. <b>다만 이것은 하한이지 상한이 아닙니다</b> — 예비 결과가 있으면 압도적으로 유리합니다.</td></tr>
+      <tr><td class="k"><b>부산 지역 현안</b> 적합성이 가장 큰 배점일 가능성</td><td>대회 설명 원문이 &ldquo;<b>부산 지역의 사회적 현안과 지역문제를 발견</b>하고 이를 해결할 창의적인 솔루션을 제안&rdquo;입니다. 주최는 부산시이고 상은 부산광역시장상입니다. <b>&ldquo;부산이어야만 하는 이유&rdquo;를 명시하지 않은 기획서는 불리합니다.</b></td></tr>
+      <tr><td class="k">명시된 3개 데이터원 인용이 유리</td><td>&ldquo;오픈랩 데이터 및 Big-데이터웨이브 및 공공데이터&rdquo;가 원문에 명시. <b>Big-데이터웨이브를 최소 1개 이상 실제로 인용</b>하십시오. 부산시 자체 포털을 안 쓰고 data.go.kr만 쓰면 성의 문제로 읽힐 수 있습니다.</td></tr>
+      <tr><td class="k">본선 14팀은 상대적으로 넓은 관문</td><td>총상금 650만 원에 14팀 본선. <b>서류 통과 확률이 낮지 않습니다.</b> 완벽을 기하다 미제출하는 것이 최악이고, 견고한 기획서를 확실히 넣는 것이 최선입니다.</td></tr>
+      <tr><td class="k">1인 참가는 불리하지 않다</td><td>참가자격에 1~4인이 명시되어 있어 1인이 별도 불이익을 받는다는 근거가 없습니다. 오히려 <b>일관된 논리와 빠른 의사결정</b>이라는 이점이 있습니다. 단 <b>작업량 관리</b>는 스스로 해야 하며, 그래서 데이터 3종으로 완결되는 T1을 권한 것입니다.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>참가자들이 흔히 하는 실수</h3>
+  <div class="grid2">
+    <div class="card">
+      <p class="card-t">① EDA를 분석이라고 제출한다</p>
+      <p style="margin-bottom:0">막대·선·지도를 20장 붙이고 &ldquo;이런 경향이 보입니다&rdquo;로 끝나는 발표. <b>탈출법:</b> 원본에 없는 변수를 하나 만드십시오. 이 프로젝트에서는 NRP가 그 역할을 합니다. &ldquo;데이터를 봤다&rdquo;가 아니라 <b>&ldquo;데이터에서 없던 것을 계산해냈다&rdquo;</b>가 되어야 합니다.</p>
+    </div>
+    <div class="card">
+      <p class="card-t">② 정책 제언이 분석과 연결되지 않는다</p>
+      <p style="margin-bottom:0">분석은 A를 보였는데 제언은 &ldquo;홍보 강화, 앱 개발, 축제 개최&rdquo;처럼 어디서나 할 수 있는 말. <b>탈출법:</b> 제언마다 <b>대상 역 이름</b>과 <b>그 역이 선정된 수치 근거</b>를 붙이십시오. 4분면 표가 이 연결을 강제합니다.</p>
+    </div>
+    <div class="card">
+      <p class="card-t">③ 모델 성능을 자랑한다</p>
+      <p style="margin-bottom:0">정책 공모전에서 &ldquo;정확도 0.91&rdquo;은 아무도 관심 없습니다. 심사위원은 &ldquo;그래서 예산을 어디에 쓰라는 것인가&rdquo;를 묻습니다. <b>탈출법:</b> 모델은 군집화 하나로 제한하고, 지면을 <b>해석과 개입</b>에 쓰십시오.</p>
+    </div>
+    <div class="card">
+      <p class="card-t">④ 한계를 숨긴다</p>
+      <p style="margin-bottom:0">질의응답에서 심사위원이 약점을 먼저 지적하면 방어적으로 보입니다. <b>탈출법:</b> 발표에서 <b>먼저</b> 말하십시오 — &ldquo;이 지표는 철도 기인 체류만 포착합니다. 버스 유입은 빠져 있고, 그래서 저는 이것을 유동인구라 부르지 않습니다.&rdquo; 이 한 마디가 신뢰도를 크게 올립니다.</p>
+    </div>
+  </div>
+
+  <h3>5분 안에 전달되는 스토리라인</h3>
+  <div class="fx">
+<span class="c">[0:00-0:40]</span>  부산시는 역세권 상권 정책을 <b>이용객 수</b>로 배분합니다.
+<span class="c">[0:40-1:20]</span>  그런데 하차는 '도착'일 뿐 '체류'가 아닙니다.
+                누적 하차 − 누적 승차 = <b>아직 그 동네에 남아 있는 사람</b>.
+<span class="c">[1:20-2:20]</span>  114개 역에 적용했더니 <b>하차 순위와 체류 순위가 크게 어긋납니다.</b>
+                하차 1위 ○○역의 체류 순위는 ○위입니다.
+<span class="c">[2:20-3:20]</span>  체류를 상업 공급과 대조하면 <b>4개 유형</b>으로 갈립니다.
+<span class="c">[3:20-4:20]</span>  Q2(사람은 머무는데 점포가 없음) → 입점 지원
+                Q3(점포는 많은데 안 머무름) → 업종 전환
+                <b>Q3에 입점 지원을 넣으면 공실만 늘어납니다.</b>
+<span class="c">[4:20-5:00]</span>  대상 역 명단과 우선순위. 한계와 다음 단계.
+  </div>
+  <p style="font-size:13.5px;margin-bottom:0"><b>기술적 정교함과 해석 가능성의 균형:</b> 정교함은 <b>지표 설계</b>(Little&rsquo;s Law 적용)에 몰아넣고, <b>결과 전달</b>은 초등학생도 이해할 수 있게 만드십시오. &ldquo;들어온 사람에서 나간 사람을 빼면 남은 사람&rdquo;은 누구나 이해하지만, 그것으로 평균 체류시간을 유도하는 것은 대학원 수준입니다. <b>이 조합이 가장 강합니다.</b></p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s12">
+  <div class="sec-head"><span class="sec-num">12</span><h2>실행 일정 — D-36</h2></div>
+
+  <p class="lead">두 단계로 나눕니다. <b>1단계(8/13~9/18)는 확정 일정</b>이고, <b>2단계(9/23~10/29)는 서류 통과 시에만</b> 발생하는 조건부 일정입니다.</p>
+
+  <h3>1단계 — 제출까지 (확정, 5주)</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:13%">기간</th><th style="width:20%">핵심 과업</th><th>세부</th><th style="width:10%">우선순위</th></tr></thead>
+    <tbody>
+      <tr><td class="k">W0<br>8/13~8/16<br><span style="font-size:11px;color:var(--ink-3)">4일</span></td><td class="k">규정 확정 &amp;<br>실현가능성 검증</td><td>① 부산TP 전화 — <b>심사 배점 / 가점 배점 / 오픈랩 예약 절차 / 별도 제출 데이터 파일 규격</b> ② <b>오픈랩 9월 첫째 주 방문 예약</b> ③ 2025 수상작 열람 ④ 승하차·역사정보·상가정보 <b>실제 다운로드</b> ⑤ <b>환승역 승·하차 잔차 검증</b> — NRP 성립 판정<br><br><span class="b b-bad">중단 판단점</span> ⑤에서 환승 왜곡이 심각하면 <b>여기서 T4로 전환</b>. 늦어도 8/16까지 결정.</td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">W1<br>8/17~8/23</td><td class="k">파이프라인 구축</td><td>wide→long 변환 · PostgreSQL 적재 · <b>NRP 윈도우 함수 쿼리 완성</b> · 일별 KPI 테이블 생성 · 데이터 품질 리포트<br><b>주말까지 DCR·체류시간이 계산되어 있어야 합니다.</b></td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">W2<br>8/24~8/30</td><td class="k">EDA &amp; 핵심 발견</td><td>분포·곡선 형태·노선별 차이 · <b>하차 순위 vs 체류 순위 Spearman</b> · 환승역 검정 · 대표 역 케이스 3~4개 선정<br><b>이 주에 "발표 첫 슬라이드 문장"이 나와야 합니다.</b></td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">W3<br>8/31~9/6</td><td class="k">상권 결합 &amp; 4분면</td><td>상가정보 부산 필터 · 좌표 검증 · <b>공간조인(500m)</b> · 공급밀도·엔트로피 산출 · 4분면 배정 · OLS 회귀와 잔차 진단 · 민감도(300/800m)</td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">W3.5<br>9/1~9/6<br><span class="b b-acc">가점</span></td><td class="k">가점 2종 확보</td><td>① <b>오픈랩 방문</b> — 동백전 사용내역 확인, 역세권 결제 데이터로 상업 공급 프록시 외부 검증. 방문일시·사용데이터 기록(붙임4용)<br>② <b>Big-데이터웨이브 + 브라이텍스</b> — 데이터 1종으로 간단 분석 후 <b>화면 캡처 확보</b>(붙임4용)<br><b>W3 작업과 병행 가능. 반나절씩이면 됩니다.</b></td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">W4<br>9/7~9/13</td><td class="k">보고서 작성</td><td>유형별 정책 매핑 · 우선순위 점수 · <b>10페이지 보고서 전체 초안</b>(10장 배분표대로) · 핵심 그림 6~8장 확정 · <b>별도 제출 엑셀 파일 2종</b> 정리 · Power BI 프로토타입<br><b>9/13에 초안이 끝나 있어야 여유가 생깁니다.</b></td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">W5<br>9/14~9/16<br><span class="b b-bad">제출 목표</span></td><td class="k">완성 및 제출</td><td><b>10페이지 초과 여부 확인</b>(표지 제외) · 교정 · 출처 표기 검증 · <b>붙임1 개인정보 동의서 서명</b> · <b>붙임4 가점표 작성</b> · 별도 엑셀 첨부 · <b>9월 16일(화) 제출</b><br><br><b>마감 9/18 17:00보다 이틀 먼저 내십시오.</b> 폼 오류·첨부 용량 문제는 실제로 자주 발생합니다.</td><td><span class="b b-bad">CRITICAL</span></td></tr>
+      <tr><td class="k">9/17~9/22</td><td class="k">문서화 (대기 기간)</td><td>GitHub 저장소 정리 · README 작성 · 코드 주석 · <b>포트폴리오화</b><br>결과와 무관하게 이 작업은 인턴 지원에 그대로 쓰입니다.</td><td><span class="b b-warn">MEDIUM</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2단계 — 본선 (9/23 통과 시에만, 5주)</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:13%">기간</th><th style="width:20%">과업</th><th>세부</th><th style="width:10%">우선순위</th></tr></thead>
+    <tbody>
+      <tr><td class="k">9/23~10/6</td><td class="k">분석 심화 &amp; 견고성</td><td>2024~2025년 데이터 추가로 <b>연도 간 안정성 검증</b> · 군집화 수행 · 공휴일·행사일 별도 분석 · 민감도 분석 정리</td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">9/23~10/6</td><td class="k">오픈랩 재방문 (병행)</td><td>1단계 방문에서 못 얻은 것 보완 · 동백전 결제 데이터로 <b>역세권 소비 실측 분석</b> 심화<br><span class="b b-warn">조건부</span> 반출이 안 되면 현장 집계표만으로 마무리. 여기에 과도한 시간을 쏟지 마십시오.</td><td><span class="b b-warn">MEDIUM</span></td></tr>
+      <tr><td class="k">10/7~10/20</td><td class="k">대시보드 &amp; 정책 구체화</td><td>Power BI 6페이지 완성 · 정책 제언에 <b>실제 부산시 사업명·담당 부서</b> 매핑(신뢰도 급상승) · 보고서 본문 완성</td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">10/21~10/26</td><td class="k">발표자료 &amp; 리허설</td><td>5분 스토리라인 슬라이드화 · <b>실제 시간 재며 3회 이상 리허설</b> · 예상 질문 15개와 답변 준비(특히 환승·철도귀속·인과성)</td><td><span class="b b-bad">HIGH</span></td></tr>
+      <tr><td class="k">10/27~10/28</td><td class="k">모의 발표</td><td>제3자 앞에서 1회 · 데이터 모르는 사람이 5분 뒤 핵심을 말할 수 있는지 <b>테스트</b> · 백업 파일·PDF 준비</td><td><span class="b b-warn">MEDIUM</span></td></tr>
+      <tr><td class="k">10/29</td><td class="k">최종 발표평가</td><td>본선 14개 팀 발표 심사</td><td><span class="b b-bad">CRITICAL</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="card" style="border-left:4px solid var(--warn)">
+    <p class="card-t">병행 준비 일정과의 충돌</p>
+    <p style="margin-bottom:0">빅데이터분석기사 실기·SQLD·토익스피킹·Power BI를 함께 준비 중이라고 하셨습니다. 다행히 <b>겹치는 부분이 큽니다.</b> W1의 윈도우 함수·CTE 작업은 <b>SQLD 범위와 거의 동일</b>하고, W3의 회귀·군집은 <b>빅분기 실기 범위</b>이며, W4의 대시보드는 <b>Power BI 학습 그 자체</b>입니다. 이 프로젝트를 자격증 공부의 <b>실습 과제로 삼으면</b> 시간이 이중으로 들지 않습니다. 토익스피킹만 별도 시간을 확보하십시오.</p>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s13">
+  <div class="sec-head"><span class="sec-num">13</span><h2>최종 요약</h2></div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:20%">항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1. 추천 주제</td><td><b>&ldquo;하차는 많은데 머물지 않는 역&rdquo;</b> — 부산 도시철도 역세권의 체류 전환 실패 구간 진단과 생활상권 재생 우선순위 도출</td></tr>
+      <tr><td class="k">2. 선정 이유</td><td>① 필요한 데이터가 <b>전부 공개·즉시 다운로드 가능</b>해 36일 안에 완주 가능 ② 원본에 없는 변수(체류)를 <b>만들어내는</b> 설계라 일반 EDA와 차별 ③ 결과가 <b>4분면 정책 유형</b>으로 떨어져 제언이 구체적 ④ SQL 윈도우 함수·공간분석·통계검정·BI가 자연스럽게 전부 들어가 <b>포트폴리오 밀도가 높음</b> ⑤ 핵심 아이디어를 <b>한 문장</b>으로 설명 가능</td></tr>
+      <tr><td class="k">3. 필요 데이터</td><td>① 부산교통공사 시간대별 승하차인원 ② 도시철도역사정보(좌표) ③ 소상공인 상가(상권)정보 20260630 ④ 역사 건축현황(통제변수) ⑤ 한국관광 데이터랩(교차검증) ⑥ Big-데이터웨이브 1종 이상(대회 요건 충족)</td></tr>
+      <tr><td class="k">4. 공식 출처</td><td><a href="https://www.data.go.kr/data/3057229/fileData.do">data.go.kr/data/3057229</a> · <a href="https://www.data.go.kr/data/15043686/fileData.do">/15043686</a> · <a href="https://www.data.go.kr/data/15083033/fileData.do">/15083033</a> · <a href="https://www.data.go.kr/data/15043687/fileData.do">/15043687</a> · <a href="https://datalab.visitkorea.or.kr/">datalab.visitkorea.or.kr</a> · <a href="https://data.busan.go.kr/bdip/opendata/dataSet.do">data.busan.go.kr</a></td></tr>
+      <tr><td class="k">5. 데이터 접근 리스크</td><td><span class="b b-ok">낮음</span> 승하차·역사정보는 <b>로그인 없이</b> 즉시 다운로드. 상가정보는 data.go.kr 로그인만 필요(무료).<br><span class="b b-warn">주의</span> 관광 데이터랩은 다운로드 전 설문 응답 필요.<br><span class="b b-bad">회피</span> 오픈랩·심의 필요 데이터는 <b>9/18 제출본에서 배제</b>.</td></tr>
+      <tr><td class="k">6. 연구질문</td><td>하차량 대비 체류 전환이 유독 낮거나 높은 역은 어디이며, 그 격차는 역세권 상업 공급구조로 설명되는가?</td></tr>
+      <tr><td class="k">7. 가설</td><td>H1 체류↔공급밀도 양의 상관 · <b>H2 환승역은 하차량 대비 체류가 유의하게 낮다</b> · H3 관광역은 주말 체류가 높다 · H4 업종다양성이 낮을수록 수요 변동성이 크다</td></tr>
+      <tr><td class="k">8. 분석 방법</td><td>누적합 기반 NRP 산출(SQL 윈도우 함수) · Little&rsquo;s Law 체류시간 추정 · Spearman 순위상관 · Mann-Whitney U 검정 · 500m 공간조인 · Shannon 엔트로피 · OLS 잔차 진단 · KMeans 군집(유일한 ML)</td></tr>
+      <tr><td class="k">9. 대시보드</td><td>6페이지: 요약 → 문제 발견 → 지리 → 행태 → 세분화·모델 → 정책. 핵심 3장은 <b>버블맵 · 역×시간대 히트맵 · 4분면 산점도</b></td></tr>
+      <tr><td class="k">10. 정책 제언</td><td>Q2(고체류·저공급) → 입점·창업 지원 우선 / Q3(저체류·고공급) → 업종 전환·체류 유발 시설 / Q4 → 상권 정책 제외, 환승 편의 집중. <b>핵심 메시지: 하차량 순위로 상권 예산을 배분하면 Q3에 잘못 투입된다.</b></td></tr>
+      <tr><td class="k">11. 차별화 전략</td><td>① 원본에 없는 변수를 만들어내는 지표 설계 ② 표준 이론(Little&rsquo;s Law) 적용으로 방법론 방어 용이 ③ 한계를 먼저 밝히는 정직한 서술 ④ 정책 제언에 <b>역 이름과 수치 근거</b>를 붙여 실행 가능성 확보 ⑤ 부산시 명시 데이터원(Big-데이터웨이브) 실제 인용</td></tr>
+      <tr><td class="k">12. 포트폴리오 가치</td><td><b>SQL</b> JOIN·CTE·GROUP BY·윈도우 함수·KPI 설계 전부 자연 등장 / <b>Python</b> 전처리·공간분석·통계검정·회귀·군집 / <b>BI</b> 6페이지 임원 대시보드 / <b>비즈니스</b> 지표 정의부터 의사결정 권고까지의 완결 사이클.<br>면접 한 줄: <b>&ldquo;공개 승하차 데이터에서 원래 없던 &lsquo;체류&rsquo;라는 지표를 만들어, 이용객 순위로 예산을 배분하면 왜 틀리는지 보였습니다.&rdquo;</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>13. 내일부터 할 일 10가지</h3>
+  <ol class="chk">
+    <li><b>부산테크노파크에 전화한다</b> — 051-744-8495 / 8496. 질문 4개: ① 서류평가 <b>배점표</b> ② 붙임4 <b>가점 배점 크기</b> ③ 개인 참가자의 <b>오픈랩 방문 예약 절차</b>와 9월 초 가능 날짜 ④ &ldquo;추가 엑셀·한글 데이터 파일&rdquo;의 <b>구체 규격</b>.</li>
+    <li><b>오픈랩 방문을 9월 첫째 주로 예약한다</b> — 같은 통화에서 바로. <b>방문 자체가 가점</b>이고, 목표 데이터는 <b>동백전 사용내역</b>입니다. 늦게 잡으면 자리가 없을 수 있으니 오늘 잡으십시오.</li>
+    <li><b>2025년 수상작을 열람한다</b> — 대회 페이지의 &ldquo;2025 빅데이터 활용대회 다시보기&rdquo;. <b>10페이지에 무엇을 담아야 하는지</b>를 눈으로 확인하는 것이 어떤 조언보다 정확합니다.</li>
+    <li><b>승하차 데이터를 실제로 받는다</b> — <a href="https://www.data.go.kr/data/3057229/fileData.do">data.go.kr/data/3057229</a>. 로그인 불필요. 2026년 상반기분과 2024·2025년 과거분을 함께 받으십시오.</li>
+    <li><b>역사정보와 역사 건축현황을 받는다</b> — <a href="https://www.data.go.kr/data/15043686/fileData.do">/15043686</a>(좌표), <a href="https://www.data.go.kr/data/15043687/fileData.do">/15043687</a>(면적·층수·심도).</li>
+    <li><b>상가정보를 받는다</b> — <a href="https://www.data.go.kr/data/15083033/fileData.do">/15083033</a>, 최신 20260630. data.go.kr 로그인 필요. 전국 파일이니 부산만 필터하십시오.</li>
+    <li><b>환승 처리 방식을 검증한다</b> ⚠️ <b>가장 중요한 기술 검증</b>. 역별로 일일 총승차와 총하차를 비교하고, 환승역과 비환승역의 잔차 분포를 나눠 보십시오. 환승객이 승하차에 잡히지 않는다면 NRP 설계가 성립합니다. <b>여기서 결과가 나빠지면 8/16 안에 2순위 주제로 전환하십시오.</b></li>
+    <li><b>PostgreSQL에 적재하고 NRP 쿼리를 돌린다</b> — 8장의 쿼리 골격을 그대로 실행해 <code>rank_by_volume</code>과 <code>rank_by_dwell</code>이 실제로 얼마나 어긋나는지 확인. <b>이 숫자 하나가 프로젝트 전체의 성패를 결정합니다.</b></li>
+    <li><b>Big-데이터웨이브에서 데이터 1종을 골라 브라이텍스로 돌려본다</b> — <a href="https://data.busan.go.kr/bdip/opendata/dataSet.do">data.busan.go.kr</a> 교통물류·산업고용 분야. <span class="b b-acc">가점</span> 붙임4가 <b>&ldquo;브라이텍스 사용결과 캡처&rdquo;</b>를 요구하므로 <b>다운로드만으로는 부족합니다.</b> 플랫폼 안에서 실제로 분석을 돌리고 화면을 캡처해 두십시오.</li>
+    <li><b>GitHub 저장소를 만든다</b> — 첫날부터. <code>busan-station-dwell</code> 같은 이름으로. 커밋 이력 자체가 인턴 지원 시 <b>작업 방식의 증거</b>가 됩니다.</li>
+  </ol>
+</section>
+
+<hr class="thick">
+<div class="foot">
+  <p><b>검증 원칙 안내.</b> 대회 일정·자격·시상 정보는 2026년 8월 13일 <a href="https://www.dxchallenge.co.kr/dataanalysis-2026">dxchallenge.co.kr/dataanalysis-2026</a> 원문에서, <b>부문 구분·제출 분량·제출 서류 구성·가점 항목은 「2026년 Big Data 활용 대회 작성 서식」(2026.6, 4쪽) 원문</b>에서 직접 추출했습니다. 데이터셋 정보는 각 항목의 공식 URL을 직접 열어 확인한 것만 ✅로 표기했으며, 확인하지 못한 항목은 &ldquo;확인되지 않음&rdquo;으로 명시했습니다. <b>여전히 미확인:</b> 서류평가 배점표, 가점 배점 크기, 오픈랩 방문 예약 절차, 별도 제출 데이터 파일의 구체 규격 — 주최 측 직접 문의로 대체하시기 바랍니다.</p>
+  <p style="margin-bottom:0"><b>실행 가능성 주의.</b> 1순위 주제는 환승 처리 방식 검증(할 일 7번)을 통과해야 성립합니다. 8월 16일까지 이 검증을 마치고, 결과가 부정적이면 2순위 주제로 즉시 전환하십시오. 검증 없이 진행하다 9월에 발견하면 제출 자체가 어려워집니다.</p>
+</div>
+
+</main>
+</div>
+
+</body>
+</html>
